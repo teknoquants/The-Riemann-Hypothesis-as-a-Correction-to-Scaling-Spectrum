@@ -1,3 +1,10 @@
+% SPDX-License-Identifier: MIT
+% Copyright (c) 2026 Roger Cooperman and A.E. Petrunina V.V.
+% Part of "The Riemann Hypothesis as a Correction-to-Scaling Spectrum"
+% GitHub: https://github.com/teknoquants/The-Riemann-Hypothesis-as-a-Correction-to-Scaling-Spectrum
+% DOI: https://doi.org/10.5281/zenodo.25417478
+% alphaXiv: https://www.alphaxiv.org/abs/2612.riemann-hypothesis-wilson-loop-clocks
+% See LICENSE for the full licence text.
 \documentclass[11pt,a4paper]{article}
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
@@ -78,29 +85,31 @@
 
 \begin{document}
 \thispagestyle{firstpage}
-\vspace*{0.3cm}
+\vspace*{0cm}
 \begin{center}
-{\sffamily\bfseries\color{kicker}\large X\,I\,S\,O\,S\,I\,S \enspace$\cdot$\enspace I\,N\,S\,T\,I\,T\,U\,T\,I\,O\,N\,A\,L\enspace R\,E\,S\,E\,A\,R\,C\,H\enspace P\,A\,P\,E\,R}\\[0.9cm]
+{\sffamily\bfseries\color{kicker}\large X\,I\,S\,O\,S\,I\,S \enspace$\cdot$\enspace I\,N\,S\,T\,I\,T\,U\,T\,I\,O\,N\,A\,L\enspace R\,E\,S\,E\,A\,R\,C\,H\enspace P\,A\,P\,E\,R}\\[0.6cm]
 {\fontsize{24}{34}\selectfont\bfseries\color{white}
 THE RIEMANN HYPOTHESIS\\
 AS A CORRECTION-TO-SCALING\\
 SPECTRUM: SU(2) WILSON-LOOP\\
 CLOCKS AND THE ZEROS OF $\boldsymbol{\zeta(s)}$\par}
 \end{center}
-\vspace{0.6cm}
+\vspace{0.4cm}
 {\fontsize{11.5}{17.5}\selectfont
 \noindent\textbf{\color{white}Abstract.} \emph{From Quantum Mechanics to Prime Counting: $SU(2)$ Wilson Loops and the Riemann Hypothesis} built an explicit lattice of SU(2) Wilson loops whose averaged traces give a prime count $\bar G_\infty(x)$ that tracks Chebyshev's $\psi(x)$ to within $O(\log x)$. Here we normalize it into an arithmetic clock $c_{\mathrm{arith}}(x) = \bar G_\infty(x)/x$ and read it in the language of the renormalization group used for spatial blocking in \href{https://www.iqclock.eu/publications.html}{\emph{The Physical Clock under Spatial Blocking in $SU(N)$ Lattice Yang--Mills}}. Under the two structural rules of the model, the clock has zero drift, $c_{\mathrm{arith}}(x) \to 1$, unconditionally, by the prime number theorem. Its deviation from unit speed is governed by an exact correction-to-scaling spectrum $\{\rho - 1\}$, one exponent for each non-trivial zero $\rho$ of $\zeta(s)$, whose imaginary parts produce log-periodic oscillations. The Riemann hypothesis is exactly the statement that every exponent has real part $-\tfrac12$, so that the clock converges at the optimal square-root rate; a Lean~4 bridge theorem records this equivalence. With holonomies drawn from the Wilson measure at coupling $\beta$, the clock runs at speed $I_2(2\beta)/I_1(2\beta)$ while its exponents and RH criterion stay universal; at $\beta = 0$ (the Sato--Tate law) it stops.\par}
-\vspace{0.6cm}
+\vspace{0.4cm}
 \begin{center}
 {\fontsize{11.5}{16}\selectfont\bfseries\color{white}The paper answers two questions directly. What is the exact scaling content of the\\ Wilson-loop clock? What does it establish about the classical Riemann hypothesis?\par}
-\vspace{0.9cm}
+\vspace{0.5cm}
 {\fontsize{15}{18}\selectfont\bfseries\color{white}Roger Cooperman}\\[2pt]
-{\color{linkblue}https://orcid.org/0009-0009-5011-2135}\\[10pt]
+{\color{linkblue}https://orcid.org/0009-0009-5011-2135}\\[6pt]
 {\fontsize{15}{18}\selectfont\bfseries\color{white}A.E. Petrunina V.V.}\\[2pt]
-{\color{linkblue}https://orcid.org/0009-0002-4595-736X}\\[14pt]
-{\large Vienna $\cdot$ 18 December 2026}\\[14pt]
-GitHub\enspace{\bfseries\color{kicker}[GITHUB PLACEHOLDER]}\\[3pt]
-DOI\enspace{\bfseries\color{kicker}[DOI PLACEHOLDER]}
+{\color{linkblue}https://orcid.org/0009-0002-4595-736X}\\[8pt]
+{\large Vienna $\cdot$ 18 December 2026}\\[8pt]
+GitHub\enspace{\bfseries\color{kicker}\href{https://github.com/teknoquants/The-Riemann-Hypothesis-as-a-Correction-to-Scaling-Spectrum}{https://github.com/teknoquants/The-Riemann-Hypothesis-as-a-Correction-to-Scaling-Spectrum}}\\[3pt]
+DOI\enspace{\bfseries\color{kicker}\href{https://doi.org/10.5281/zenodo.25417478}{https://doi.org/10.5281/zenodo.25417478}}\\[3pt]
+alphaXiv\enspace{\bfseries\color{kicker}\href{https://www.alphaxiv.org/abs/2612.riemann-hypothesis-wilson-loop-clocks}{https://www.alphaxiv.org/abs/2612.riemann-hypothesis-wilson-loop-clocks}}\\[3pt]
+{\small\color{xisosisslate}Released under the MIT License (see the final section)}
 \end{center}
 \newpage
 \begin{tcolorbox}[colback=boxbg,colframe=xisosisslate!30,boxrule=0.6pt,arc=3pt,left=10pt,right=10pt,top=8pt,bottom=8pt]
@@ -120,6 +129,7 @@ DOI\enspace{\bfseries\color{kicker}[DOI PLACEHOLDER]}
 \hyperref[toc:10]{\textbf{\color{xisosisnavy}Part IV: Consolidated Bibliography \& Repository References}} & \hyperref[toc:10]{\textcolor{xisosisslate}{Section 4\enspace p.\,\pageref*{toc:10}}} \\[4pt]
 \hyperref[toc:11]{\textbf{\color{xisosisnavy}Appendix A: Explicit Lean 4 Theorem Code \& Cross-Workspace Bridge (A.1--A.5)}} & \hyperref[toc:11]{\textcolor{xisosisslate}{Appendix A\enspace p.\,\pageref*{toc:11}}} \\
 \hyperref[toc:12]{\textbf{\color{xisosisnavy}Appendix B: Impact of Discharging Open Constructive Yang--Mills and RG Hypotheses}} & \hyperref[toc:12]{\textcolor{xisosisslate}{Appendix B\enspace p.\,\pageref*{toc:12}}} \\
+\hyperref[toc:13]{\textbf{\color{xisosisnavy}Repository, Citation and Licence (MIT)}} & \hyperref[toc:13]{\textcolor{xisosisslate}{Licence\enspace p.\,\pageref*{toc:13}}} \\
 \end{tabularx}
 \end{tcolorbox}
 

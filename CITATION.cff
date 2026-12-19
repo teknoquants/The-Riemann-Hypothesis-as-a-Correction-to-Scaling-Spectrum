@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "The Riemann Hypothesis as a Correction-to-Scaling Spectrum: SU(2) Wilson-Loop Clocks and the Zeros of zeta(s)"
+type: report
+authors:
+  - family-names: Cooperman
+    given-names: Roger
+    orcid: "https://orcid.org/0009-0009-5011-2135"
+  - family-names: "Petrunina V.V."
+    given-names: "A.E."
+    orcid: "https://orcid.org/0009-0002-4595-736X"
+date-released: 2026-12-18
+publisher:
+  name: XISOSIS
+doi: "10.5281/zenodo.25417478"
+repository-code: "https://github.com/teknoquants/The-Riemann-Hypothesis-as-a-Correction-to-Scaling-Spectrum"
+url: "https://github.com/teknoquants/The-Riemann-Hypothesis-as-a-Correction-to-Scaling-Spectrum"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25417478"
+    description: "Zenodo DOI"
+  - type: url
+    value: "https://www.alphaxiv.org/abs/2612.riemann-hypothesis-wilson-loop-clocks"
+    description: "alphaXiv"
+license: MIT
