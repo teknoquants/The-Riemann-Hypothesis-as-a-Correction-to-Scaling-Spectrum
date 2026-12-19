@@ -1,0 +1,60 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{fontspec}
+\setmainfont{Caladea}
+\setsansfont{Carlito}
+\setmonofont[Scale=0.88]{DejaVu Sans Mono}
+\usepackage[margin=2.2cm,top=2.4cm,bottom=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,bm}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage[table]{xcolor}
+\usepackage{tcolorbox}
+\usepackage{fancyhdr}
+\usepackage{enumitem}
+\usepackage{listings}
+\usepackage{docmute}
+\usepackage{hyperref}
+% ---------- black-page palette ----------
+\definecolor{bodytext}{HTML}{E6E8EC}
+\definecolor{xisosisnavy}{HTML}{FFD700}   % headings: shiny gold
+\definecolor{xisosisgold}{HTML}{F2C14E}   % sub-headings
+\definecolor{xisosisslate}{HTML}{A8ACB4}  % muted text
+\definecolor{kicker}{HTML}{FFD700}
+\definecolor{linkblue}{HTML}{9DCDFA}
+\definecolor{boxbg}{HTML}{141414}
+\definecolor{caveatbg}{HTML}{1E1608}
+\definecolor{caveatborder}{HTML}{F59E0B}
+\definecolor{codebg}{HTML}{161616}
+\definecolor{codeborder}{HTML}{F59E0B}
+\pagecolor{black}
+\AtBeginDocument{\color{bodytext}}
+\arrayrulecolor{xisosisslate}
+\hypersetup{colorlinks=true,linkcolor=linkblue,urlcolor=linkblue,citecolor=linkblue}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+\renewcommand{\headrule}{{\color{xisosisslate}\hrule height\headrulewidth}}
+\renewcommand{\footrule}{{\color{xisosisslate}\hrule height\footrulewidth}}
+\fancyhead[R]{\scriptsize\sffamily\color{xisosisslate} XISOSIS $\cdot$ MATHEMATICAL PHYSICS \& FORMAL METHODS}
+\fancyfoot[C]{\scriptsize\sffamily\color{xisosisslate} The Riemann Hypothesis as a Correction-to-Scaling Spectrum $\cdot$ Cooperman \& Petrunina V.V. (2026) --- Page \thepage}
+\fancypagestyle{firstpage}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}\renewcommand{\footrulewidth}{0pt}}
+\tcbset{coltext=bodytext}
+\newtcolorbox{execbox}{colback=boxbg,colframe=xisosisnavy,boxrule=0pt,leftrule=0pt,arc=0pt,left=10pt,right=10pt,top=8pt,bottom=8pt}
+\newtcolorbox{eqbox}{colback=boxbg,colframe=xisosisslate!60!black,boxrule=0.5pt,arc=2pt,left=8pt,right=8pt,top=6pt,bottom=6pt}
+\newtcolorbox{caveatbox}{colback=caveatbg,colframe=caveatborder,boxrule=0.5pt,leftrule=0.5pt,arc=2pt,left=10pt,right=10pt,top=7pt,bottom=7pt}
+\lstset{basicstyle=\ttfamily\scriptsize\color{bodytext},backgroundcolor=\color{codebg},frame=none,
+ xleftmargin=6pt,framexleftmargin=4pt,breaklines=true,columns=flexible,keepspaces=true,showstringspaces=false,extendedchars=true,literate={𝓝}{{$\mathcal{N}$}}1}
+\newcommand{\PaperI}{\emph{From Quantum Mechanics to Prime Counting: $SU(2)$ Wilson Loops and the Riemann Hypothesis}}
+\newcommand{\PaperII}{\href{https://www.iqclock.eu/publications.html}{\emph{The Physical Clock under Spatial Blocking in $SU(N)$ Lattice Yang--Mills}}}
+\renewcommand{\qedsymbol}{$\blacksquare$}
+\begin{document}
+\sloppy
+\input{P15}
+\newpage
+\input{PA}
+\newpage
+\input{PB}
+\end{document}

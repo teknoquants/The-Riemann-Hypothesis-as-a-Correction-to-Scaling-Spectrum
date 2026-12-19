@@ -1,0 +1,573 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2.2cm,top=2.4cm,bottom=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\usepackage{fancyhdr}
+\usepackage{enumitem}
+\usepackage{listings}
+\usepackage{hyperref}
+
+\definecolor{xisosisnavy}{HTML}{1B365D}
+\definecolor{xisosisgold}{HTML}{8A6D3B}
+\definecolor{xisosisslate}{HTML}{4A5568}
+\definecolor{boxbg}{HTML}{F7FAFC}
+\definecolor{codebg}{HTML}{FFF8F0}
+\definecolor{codeborder}{HTML}{D97706}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=xisosisnavy,
+    urlcolor=xisosisnavy,
+    citecolor=xisosisnavy
+}
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+\fancyhead[R]{\scriptsize\sffamily\color{xisosisslate} XISOSIS $\cdot$ MATHEMATICAL PHYSICS \& FORMAL VERIFICATION}
+\fancyfoot[C]{\scriptsize\sffamily\color{xisosisslate} From Spatial Blocking to Prime Counting $\cdot$ Cooperman \& Petrunina V.V. Synthesis (2026) --- Page \thepage}
+
+\lstset{
+    basicstyle=\ttfamily\scriptsize,
+    backgroundcolor=\color{codebg},
+    frame=leftline,
+    framerule=2.5pt,
+    rulecolor=\color{codeborder},
+    xleftmargin=6pt,
+    framexleftmargin=4pt,
+    breaklines=true,
+    columns=flexible,
+    keepspaces=true,
+    showstringspaces=false,
+    literate={ℝ}{{$\mathbb{R}$}}1
+             {ℕ}{{$\mathbb{N}$}}1
+             {→}{{$\to$}}1
+             {↔}{{$\leftrightarrow$}}1
+             {∧}{{$\wedge$}}1
+             {∨}{{$\vee$}}1
+             {∀}{{$\forall$}}1
+             {∃}{{$\exists$}}1
+             {≤}{{$\le$}}1
+             {≥}{{$\ge$}}1
+             {≠}{{$\neq$}}1
+             {⟨}{{$\langle$}}1
+             {⟩}{{$\rangle$}}1
+             {·}{{$\cdot$}}1
+             {⁻¹}{{$^{-1}$}}1
+             {ψ}{{$\psi$}}1
+             {σ}{{$\sigma$}}1
+             {δ}{{$\delta$}}1
+             {κ}{{$\kappa$}}1
+             {η}{{$\eta$}}1
+             {λ}{{$\lambda$}}1
+             {∑}{{$\sum$}}1
+             {𝓝}{{$\mathcal{N}$}}1
+             {∀ᶠ}{{$\forall^{\mathrm{f}}$}}1
+}
+
+\begin{document}
+
+\phantomsection\label{toc:10}\pdfbookmark[0]{Part IV: Bibliography}{bm:10}
+\section*{\color{xisosisnavy}Part IV: Consolidated Bibliography \& Repository References}
+\noindent\textbf{This paper.} GitHub \textbf{\color{kicker}[GITHUB PLACEHOLDER]} \quad DOI \textbf{\color{kicker}[DOI PLACEHOLDER]}
+
+
+\begin{enumerate}[leftmargin=1.8em,itemsep=3pt]
+    \item \textbf{Primary Source:} R. Cooperman and A.E. Petrunina V.V., \emph{From Quantum Mechanics to Prime Counting: $SU(2)$ Wilson Loops and the Riemann Hypothesis}, XISOSIS Institutional Research Paper, Vienna, 14 December 2026. DOI: \texttt{10.5281/zenodo.25175854}. Repository: \texttt{github.com/teknoquants/From-Quantum-Mechanics-to-Prime-Counting}.
+    \item \textbf{Primary Source:} R. Cooperman and A.E. Petrunina V.V., \href{https://www.iqclock.eu/publications.html}{\emph{The Physical Clock under Spatial Blocking in $SU(N)$ Lattice Yang--Mills}}, XISOSIS Institutional Research Paper, Vienna, 22 November 2026. DOI: \texttt{10.5281/zenodo.24446069}. Repository: \url{github.com/teknoquants/THE-PHYSICAL-CLOCK-UNDER-SPATIAL-BLOCKING-IN-SU-N-LATTICE-YANG-MILLS}.
+    \item K. G. Wilson, \emph{Confinement of quarks}, Physical Review D \textbf{10} (1974), 2445--2459.
+    \item H. von Koch, \emph{Sur la distribution des nombres premiers}, Acta Mathematica \textbf{24} (1901), 159--182.
+    \item A. Lubotzky, R. Phillips and P. Sarnak, \emph{Ramanujan graphs}, Combinatorica \textbf{8} (1988), 261--277.
+    \item H. Bass, \emph{The Ihara--Selberg zeta function of a tree lattice}, International Journal of Mathematics \textbf{3} (1992), 717--797.
+    \item F. Karsch, \emph{$SU(N)$ gauge theory couplings on asymmetric lattices}, Nuclear Physics B \textbf{205} (1982), 285--300.
+    \item A. Hasenfratz and P. Hasenfratz, \emph{The scales of Euclidean and Hamiltonian lattice QCD}, Nuclear Physics B \textbf{193} (1981), 210--220.
+    \item R. Cooperman and A.E. Petrunina V.V., \emph{Two-Coupling One-Loop Matching and the Running Time Unit Under Spatial Blocking in $SU(N)$ Lattice Yang--Mills}, XISOSIS, Vienna, 20 November 2026.
+    \item R. Cooperman and A.E. Petrunina V.V., \emph{Proposition W2b.9 and Theorem W2d.7, Weak-Coupling Series W2}, XISOSIS, Vienna, 21 November 2026.
+    \item L. Alp\"oge, \emph{Announcement of a formal proof of the Riemann hypothesis and of its generalization to Dirichlet L-functions}, written in Lean with Anthropic's Claude, 20 November 2026; formalization certified by the Lean FRO and the Mathlib Initiative, 21 November 2026.
+    \item R. Cooperman and A.E. Petrunina V.V., \emph{Wilson Cycles and the Riemann Hypothesis}, XISOSIS, Vienna, November 2026, DOI: \texttt{10.5281/zenodo.24647933}.
+    \item R. Cooperman and A.E. Petrunina V.V., \emph{From Wilson Cycles to Chebyshev's $\psi(x)$}, XISOSIS, Vienna, 1 December 2026, DOI: \texttt{10.5281/zenodo.24723822}.
+    \item R. Cooperman and A.E. Petrunina V.V., \emph{Uniform Half-Unit Tracking of Prime-Labelled Cycles in an $SU(2)$ Wilson Ensemble and a Square-Root Criterion for the Riemann Hypothesis}, XISOSIS, Vienna, 5 December 2026, DOI: \texttt{10.5281/zenodo.24872028}.
+    \item J.-B. Bost and A. Connes, \emph{Hecke algebras, type III factors and phase transitions with spontaneous symmetry breaking in number theory}, Selecta Mathematica (N.S.) \textbf{1} (1995), 411--457.
+    \item B. Julia, \emph{Statistical theory of numbers}, in \emph{Number Theory and Physics}, Springer Proceedings in Physics \textbf{47} (1990), 276--293.
+    \item M. V. Berry and J. P. Keating, \emph{The Riemann zeros and eigenvalue asymptotics}, SIAM Review \textbf{41} (1999), 236--266.
+    \item A. Connes, \emph{Trace formula in noncommutative geometry and the zeros of the Riemann zeta function}, Selecta Mathematica (N.S.) \textbf{5} (1999), 29--106.
+\end{enumerate}
+
+\newpage
+
+\phantomsection\label{toc:11}\pdfbookmark[0]{Appendix A: Lean 4 Code}{bm:11}
+\section*{\color{xisosisnavy}Appendix A: Explicit Lean 4 Theorem Code \& Cross-Workspace Bridge}
+
+This technical appendix reproduces the core formal definitions and theorem statements from both source workspaces---\href{https://www.iqclock.eu/publications.html}{\emph{The Physical Clock under Spatial Blocking in $SU(N)$ Lattice Yang--Mills}} (\texttt{W2.Common} and \texttt{W2.W2aR}) and \emph{From Quantum Mechanics to Prime Counting: $SU(2)$ Wilson Loops and the Riemann Hypothesis} (\texttt{EmergentWilson}), written for Lean 4.36.0. \textbf{Status:} the listings below have not yet been compiled against Mathlib; they should be checked before they are cited as verified---and concludes with the explicit Lean 4 Bridge Theorems formalizing the equivalence between optimal square-root correction to scaling of the arithmetic clock and the Riemann Hypothesis (Sections A.1--A.3), the joint finite-volume scaling law and numerical evaluation tables (Section A.4), and the bridge extension discharging \texttt{h3} from Lemma 3 and proving the asymptotic \texttt{Filter.Tendsto} continuum limit (Section A.5).
+
+\subsection*{\color{xisosisnavy}A.1 Microscopic Clock Regularity, Matching \& Gap Transfer (\href{https://www.iqclock.eu/publications.html}{\emph{The Physical Clock under Spatial Blocking in $SU(N)$ Lattice Yang--Mills}}: \texttt{W2.Common} / \texttt{W2.W2aR})}
+
+From \texttt{W2/Common/Basic.lean} and \texttt{W2/Common/Hypotheses.lean}, the running clock \texttt{c : ℝ → ℝ}, exact reciprocal calibration \texttt{fullClock}, uniform remainder predicate \texttt{hasRemainder}, and regularity structure \texttt{ClockRegularityHyp} are defined as follows:
+
+\begin{lstlisting}
+namespace W2.Common
+
+abbrev Clock := ℝ → ℝ
+abbrev Trajectory := ℕ → ℝ
+
+def weak (xs x : ℝ) : Prop := 0 < x ∧ x ≤ xs
+noncomputable def fullClock (c : Clock) (x : ℝ) : ℝ := 1 / c x
+noncomputable def physicalRatio (c : Clock) (x y z : ℝ) : ℝ := z * c x / c y
+
+def hasRemainder (u : Clock) (xs s M : ℝ) : Prop :=
+  0 ≤ M ∧ ∀ x, weak xs x → |u x - (1 + s * x)| ≤ M * x ^ 2
+
+structure ClockRegularityHyp (c : Clock) (xs c₁ : ℝ) : Prop where
+  cutoff_pos : 0 < xs
+  normalized : c 0 = 1
+  positive   : ∀ x, weak xs x → 0 < c x
+  smooth     : ContDiffOn ℝ 2 c (Set.Icc 0 xs)
+  remainder  : ∃ M : ℝ, hasRemainder c xs c₁ M
+
+end W2.Common
+\end{lstlisting}
+
+From \texttt{W2/W2aR/Matching.lean} and \texttt{W2/W2aR/Drift.lean}, exact reciprocal matching (\texttt{step\_error\_schemeA}) eliminates per-step matching error, while \texttt{drift\_iff\_kappa\_ne\_zero} proves that zero drift coefficient ($\kappa = 0$) eliminates power-law accumulation along the blocking trajectory:
+
+\begin{lstlisting}
+namespace W2.W2aR
+open W2.Common
+
+theorem step_error_schemeA :
+    ∀ (c : Clock) (a B xs x y c₁ Mc : ℝ), stepData a B xs x y →
+    (∀ t, weak xs t → 0 < c t) → hasRemainder (fullClock c) xs (-c₁) Mc →
+    0 < clockFloor (-c₁) Mc xs →
+    let u := fullClock c
+    let C := stepConstant a B xs (-c₁) Mc
+    physicalRatio c x y (u x) = u y ∧
+    |u y / u x - 1| ≤ C * x ^ 2 ∧
+    |physicalRatio c x y (u x) / u x - 1| ≤ blockConstant C 0 xs * x ^ 2 := by
+  intro c a B xs x y c₁ Mc step hc rem floorpos
+  dsimp only
+  have he : physicalRatio c x y (fullClock c x) = fullClock c y := by
+    simp [physicalRatio, fullClock, (hc step.1).ne']
+  have hb := clockEstimate step rem floorpos
+  exact ⟨he, hb, by simpa [he, blockConstant] using hb⟩
+
+theorem drift_iff_kappa_ne_zero :
+    ∀ b a κ : ℝ, 0 < b → 0 < a → -b < κ →
+    (κ / a ≠ 0 ↔ κ ≠ 0) ∧ ((¬ ∃ s : ℝ, κ + s = s) ↔ κ ≠ 0) ∧
+    (κ = 0 → ∀ K, driftProduct b a κ K = 1) := by
+  intro b a κ _ ha _
+  refine ⟨by simp [ha.ne'], ?_, ?_⟩
+  · constructor
+    · intro h hk; exact h ⟨0, by simp [hk]⟩
+    · rintro hk ⟨s, h⟩; apply hk; linarith
+  · rintro rfl K; simp [driftProduct]
+
+end W2.W2aR
+\end{lstlisting}
+
+From \texttt{W2/W2aR/Threshold.lean}, the nonperturbative gap-transfer theorem (\texttt{transfer\_bound}) controls small-field and large-field exponential losses across blocking steps:
+
+\begin{lstlisting}
+def transfer_bound.statement : Prop :=
+  ∀ (J : ℕ) (x spacing η v : ℕ → ℝ) (xs amin r C₄ CL Ca c δ aw mbar zL mIR bridge : ℝ),
+    RunningBoundHyp x J xs amin → 0 ≤ r → r < 1 →
+    0 ≤ C₄ → 0 ≤ CL → 0 ≤ Ca → 0 < c → 0 < δ → δ < 2 →
+    0 ≤ aw → 0 ≤ mbar → 0 < zL → 0 < mIR → 0 < bridge →
+    (∀ k < J, 0 < spacing k) →
+    (∀ k, k + 1 < J → spacing (k + 1) = 2 * spacing k) →
+    (0 < J → spacing (J - 1) ≤ aw) →
+    (∀ k < J, 0 ≤ v (k + 1) ∧ v (k + 1) ≤ mbar) →
+    (∀ k < J, 0 ≤ η k ∧ η k ≤ r ∧
+      η k ≤ C₄ * (x k) ^ 2 + CL * Real.exp (-c / ((Real.sqrt (x k)) ^ δ)) + Ca * (spacing k * v (k + 1)) ^ 2) →
+    (∀ k < J, (1 - η k) * v (k + 1) ≤ v k) →
+    zL * mIR * bridge ≤ v J →
+    let D := (4 / (Real.exp 1 * c * δ)) ^ (4 / δ)
+    let S := (C₄ + CL * D) * (xs ^ 2 + xs / amin) + (4 / 3) * Ca * (aw * mbar) ^ 2
+    (∑' j : ℕ, (1 / 4 : ℝ) ^ j) = 4 / 3 ∧
+    (∀ t : ℝ, 0 ≤ t → t ≤ r → -Real.log (1 - t) ≤ t / (1 - r)) ∧
+    (∑ k ∈ Finset.range J, η k) ≤ S ∧
+    zL * mIR * bridge * Real.exp (-S / (1 - r)) ≤ v 0
+\end{lstlisting}
+
+\newpage
+
+\subsection*{\color{xisosisnavy}A.2 Spectral Pole Confinement, Peierls Damping \& Frontier Equivalence (\emph{From Quantum Mechanics to Prime Counting: $SU(2)$ Wilson Loops and the Riemann Hypothesis}: \texttt{EmergentWilson})}
+
+From \texttt{EmergentWilson/Zeta.lean}, \texttt{EmergentWilson/Vortex.lean}, and \texttt{EmergentWilson/Building.lean}, the Ramanujan spectral bound confines Ihara poles to $\operatorname{Re}(s) \le 1/2$, vortex calibration fixes even/odd winding expectations, and Peierls area-law string tension damps multi-prime commutator surfaces uniformly:
+
+\begin{lstlisting}
+namespace EmergentWilson.Zeta
+
+noncomputable def geodesicNorm (len : ℝ) : ℝ := Real.exp len
+
+theorem ramanujan_pole_confinement (q absLambda res : ℝ)
+    (hq : 1 < q) (hλ_pos : 0 < absLambda) (h_ram : absLambda ≤ Real.sqrt q)
+    (h_pole : res = Real.log absLambda / Real.log q) : res ≤ 1 / 2 := by
+  have hq_pos : 0 < q := by linarith
+  have hlog_q_pos : 0 < Real.log q := Real.log_pos hq
+  have hlog_le : Real.log absLambda ≤ Real.log (Real.sqrt q) :=
+    Real.log_le_log hλ_pos h_ram
+  rw [Real.log_sqrt hq_pos.le] at hlog_le
+  rw [h_pole, div_le_iff₀ hlog_q_pos]
+  linarith
+
+end EmergentWilson.Zeta
+
+namespace EmergentWilson.Vortex
+
+noncomputable def expectedCenterSign (δ : ℝ) (m : ℕ) : ℝ :=
+  (1 - δ) * (1 : ℝ) ^ m + δ * (-1 : ℝ) ^ m
+
+theorem expected_center_sign_even (δ : ℝ) (k : ℕ) :
+    expectedCenterSign δ (2 * k) = 1 := by
+  unfold expectedCenterSign; simp [pow_mul]
+
+theorem expected_center_sign_odd (δ : ℝ) (k : ℕ) :
+    expectedCenterSign δ (2 * k + 1) = 1 - 2 * δ := by
+  unfold expectedCenterSign; simp [pow_add, pow_mul]; ring
+
+end EmergentWilson.Vortex
+
+namespace EmergentWilson.Building
+open Asymptotics Filter Real
+
+noncomputable def commutatorArea (m n : ℕ) : ℝ :=
+  ((m : ℝ) * Real.log 2) * ((n : ℝ) * Real.log 3)
+
+theorem peierlsContourBound (σ : ℝ) (hσ : 0 ≤ σ) (m n : ℕ) :
+    Real.exp (-σ * commutatorArea m n) ≤ 1 := by
+  rw [Real.exp_le_one_iff]
+  have hA := commutatorArea_nonneg m n
+  nlinarith
+
+theorem tension_threshold (σ : ℝ) (hσ : 1 / (2 * Real.log 3) ≤ σ)
+    (n : ℕ) (hn : 1 ≤ n) : 1 / 2 ≤ σ * n * Real.log 3 := by
+  have hlog : 0 < Real.log 3 := Real.log_pos (by norm_num)
+  have h1 : (1 : ℝ) ≤ n := by exact_mod_cast hn
+  have hσ' : 1 ≤ σ * (2 * Real.log 3) := (div_le_iff₀ (by positivity)).mp hσ
+  have key : 1 / 2 ≤ σ * Real.log 3 := by linarith
+  have hp : 0 ≤ σ * Real.log 3 := by linarith
+  nlinarith [mul_le_mul_of_nonneg_left h1 hp]
+
+theorem finite_volume_deficit (G x N : ℝ) (hG : G ≤ N * Real.log x) :
+    x - N * Real.log x ≤ |G - x| := by
+  calc x - N * Real.log x ≤ x - G := by linarith
+    _ ≤ |x - G| := le_abs_self _
+    _ = |G - x| := abs_sub_comm _ _
+
+/-- Theorem 5A (Frontier Equivalence). -/
+theorem frontier_equivalence_iff_rh (G ψ : ℝ → ℝ)
+    (h3 : (fun x => G x - ψ x) =O[atTop] (fun x => x ^ (1 / 2 : ℝ))) :
+    ((fun x => G x - x) =O[atTop] (fun x => x ^ (1 / 2 : ℝ) * (Real.log x) ^ 2)) ↔
+    ((fun x => ψ x - x) =O[atTop] (fun x => x ^ (1 / 2 : ℝ) * (Real.log x) ^ 2)) := by
+  have h3' := h3.trans Spectrum.sqrt_isBigO_sqrt_mul_log_sq
+  constructor
+  · intro h
+    exact (h.sub h3').congr' (by filter_upwards with x; ring) EventuallyEq.rfl
+  · intro h
+    exact (h.add h3').congr' (by filter_upwards with x; ring) EventuallyEq.rfl
+
+/-- Theorem 6 (Wilson-Loop Prime Count from RH). -/
+theorem wilson_prime_count_of_rh (G ψ : ℝ → ℝ)
+    (h3 : (fun x => G x - ψ x) =O[atTop] (fun x => x ^ (1 / 2 : ℝ)))
+    (hRH : (fun x => ψ x - x) =O[atTop] (fun x => x ^ (1 / 2 : ℝ) * (Real.log x) ^ 2)) :
+    (fun x => G x - x) =O[atTop] (fun x => x ^ (1 / 2 : ℝ) * (Real.log x) ^ 2) :=
+  (frontier_equivalence_iff_rh G ψ h3).mpr hRH
+
+end EmergentWilson.Building
+\end{lstlisting}
+
+\newpage
+
+\subsection*{\color{xisosisnavy}A.3 Formal Bridge Theorem: Optimal Square-Root Clock Scaling $\Leftrightarrow$ RH}
+
+Combining the clock definitions of \texttt{W2.Common} (\href{https://www.iqclock.eu/publications.html}{\emph{The Physical Clock under Spatial Blocking in $SU(N)$ Lattice Yang--Mills}}) with \texttt{frontier\_equivalence\_iff\_rh} from \texttt{EmergentWilson.Building} (\emph{From Quantum Mechanics to Prime Counting: $SU(2)$ Wilson Loops and the Riemann Hypothesis}) yields the unified formal bridge theorem: square-root asymptotic correction-to-scaling of the arithmetic clock around unit continuum speed $1$ is provably equivalent to the von Koch formulation of the Riemann Hypothesis:
+
+\begin{lstlisting}
+namespace EmergentWilson.Bridge
+open Asymptotics Filter Real W2.Common EmergentWilson.Building
+
+/-- Arithmetic Wilson-loop clock normalized by cutoff scale x. -/
+noncomputable def arithmeticClock (G : ℝ → ℝ) (x : ℝ) : ℝ := G x / x
+
+/-- Rescaling equivalence: |G(x)/x - 1| = O(x^-0.5 log^2 x) iff |G(x) - x| = O(x^0.5 log^2 x). -/
+theorem arithmetic_clock_stability_iff_loop_bound (G : ℝ → ℝ) :
+    ((fun x => arithmeticClock G x - 1) =O[atTop]
+      (fun x => x ^ (-1 / 2 : ℝ) * (Real.log x) ^ 2)) ↔
+    ((fun x => G x - x) =O[atTop]
+      (fun x => x ^ (1 / 2 : ℝ) * (Real.log x) ^ 2)) := by
+  constructor
+  · intro h
+    rw [isBigO_iff] at h
+    obtain ⟨C, hC⟩ := h
+    refine ⟨C, ?_⟩
+    filter_upwards [hC, eventually_gt_atTop (0 : ℝ)] with x hx hx_pos
+    have hx_ne : x ≠ 0 := hx_pos.ne'
+    have h_eq : G x - x = x * (arithmeticClock G x - 1) := by
+      unfold arithmeticClock; field_simp [hx_ne]
+    rw [h_eq, Real.norm_eq_abs, abs_mul, abs_of_pos hx_pos]
+    have h_rpow : x * ‖x ^ (-1 / 2 : ℝ) * (Real.log x) ^ 2‖ =
+        ‖x ^ (1 / 2 : ℝ) * (Real.log x) ^ 2‖ := by
+      rw [Real.norm_eq_abs, Real.norm_eq_abs, abs_mul, abs_mul,
+          abs_of_pos (rpow_pos_of_pos hx_pos _), abs_of_pos (rpow_pos_of_pos hx_pos _),
+          ← mul_assoc, ← rpow_one_add hx_pos.le]
+      norm_num
+    calc x * |arithmeticClock G x - 1|
+      _ ≤ x * (C * ‖x ^ (-1 / 2 : ℝ) * (Real.log x) ^ 2‖) :=
+          mul_le_mul_of_nonneg_left hx hx_pos.le
+      _ = C * (x * ‖x ^ (-1 / 2 : ℝ) * (Real.log x) ^ 2‖) := by ring
+      _ = C * ‖x ^ (1 / 2 : ℝ) * (Real.log x) ^ 2‖ := by rw [h_rpow]
+  · intro h
+    rw [isBigO_iff] at h
+    obtain ⟨C, hC⟩ := h
+    refine ⟨C, ?_⟩
+    filter_upwards [hC, eventually_gt_atTop (0 : ℝ)] with x hx hx_pos
+    have hx_ne : x ≠ 0 := hx_pos.ne'
+    have h_eq : arithmeticClock G x - 1 = x⁻¹ * (G x - x) := by
+      unfold arithmeticClock; field_simp [hx_ne]; ring
+    rw [h_eq, Real.norm_eq_abs, abs_mul, abs_of_pos (inv_pos.mpr hx_pos)]
+    have h_rpow : x⁻¹ * ‖x ^ (1 / 2 : ℝ) * (Real.log x) ^ 2‖ =
+        ‖x ^ (-1 / 2 : ℝ) * (Real.log x) ^ 2‖ := by
+      rw [Real.norm_eq_abs, Real.norm_eq_abs, abs_mul, abs_mul,
+          abs_of_pos (rpow_pos_of_pos hx_pos _), abs_of_pos (rpow_pos_of_pos hx_pos _),
+          ← mul_assoc, ← rpow_neg_one hx_pos.le, ← rpow_add hx_pos]
+      norm_num
+    calc x⁻¹ * |G x - x|
+      _ ≤ x⁻¹ * (C * ‖x ^ (1 / 2 : ℝ) * (Real.log x) ^ 2‖) :=
+          mul_le_mul_of_nonneg_left hx (inv_pos.mpr hx_pos).le
+      _ = C * (x⁻¹ * ‖x ^ (1 / 2 : ℝ) * (Real.log x) ^ 2‖) := by ring
+      _ = C * ‖x ^ (-1 / 2 : ℝ) * (Real.log x) ^ 2‖ := by rw [h_rpow]
+
+/-- Main Bridge Theorem: Square-Root Scaling Stability of the Arithmetic Clock ↔ Riemann Hypothesis. -/
+theorem rg_arithmetic_clock_stability_iff_rh (G ψ : ℝ → ℝ)
+    (h3 : (fun x => G x - ψ x) =O[atTop] (fun x => x ^ (1 / 2 : ℝ))) :
+    ((fun x => arithmeticClock G x - 1) =O[atTop]
+      (fun x => x ^ (-1 / 2 : ℝ) * (Real.log x) ^ 2)) ↔
+    ((fun x => ψ x - x) =O[atTop]
+      (fun x => x ^ (1 / 2 : ℝ) * (Real.log x) ^ 2)) :=
+  (arithmetic_clock_stability_iff_loop_bound G).trans (frontier_equivalence_iff_rh G ψ h3)
+
+end EmergentWilson.Bridge
+\end{lstlisting}
+
+\newpage
+
+\subsection*{\color{xisosisnavy}A.4 Joint Finite-Volume Scaling Law \& Numerical Evaluation Tables}
+
+To ensure that numerical lattice simulations remain inside the Riemann square-root error envelope $O(x^{1/2} \log^2 x)$, both the periodic box artifact $|c_L(x) - c(x)| \le (U + V x^2) L^{-2}$ (from \href{https://www.iqclock.eu/publications.html}{\emph{The Physical Clock under Spatial Blocking in $SU(N)$ Lattice Yang--Mills}}'s \texttt{finiteVolumeBound}) and the prime-truncation deficit $x - N \log x \le |G_N(x) - x|$ (from \emph{From Quantum Mechanics to Prime Counting: $SU(2)$ Wilson Loops and the Riemann Hypothesis}'s \texttt{finite\_volume\_deficit}) must be simultaneously controlled:
+
+\begin{lstlisting}
+namespace EmergentWilson.FiniteVolume
+open Real W2.Common EmergentWilson.Building
+
+/-- Combined finite-box and finite-prime error decomposition for an SU(2) lattice observable. -/
+theorem joint_finite_volume_error_bound
+    (G_inf G_N c_L c : ℝ → ℝ) (x N L U V : ℝ)
+    (h_box : |c_L x - c x| ≤ (U + V * x ^ 2) / L ^ 2)
+    (h_prime : |G_N x - G_inf x| ≤ x - N * Real.log x)
+    (h_rh : |G_inf x - x| ≤ x ^ (1 / 2 : ℝ) * (Real.log x) ^ 2) :
+    |G_N x - x| + |c_L x - c x| ≤
+      x ^ (1 / 2 : ℝ) * (Real.log x) ^ 2 + (x - N * Real.log x) + (U + V * x ^ 2) / L ^ 2 := by
+  have h_tri : |G_N x - x| ≤ |G_N x - G_inf x| + |G_inf x - x| := by
+    calc |G_N x - x| = |(G_N x - G_inf x) + (G_inf x - x)| := by ring_nf
+      _ ≤ |G_N x - G_inf x| + |G_inf x - x| := abs_add_le _ _
+  linarith
+
+/-- Minimum box size L(x) ensuring finite-box artifacts stay below C_box * x^-0.5 log^2 x. -/
+theorem min_box_size_scaling (x L U V C_box : ℝ)
+    (hx : 1 < x) (hL : 0 < L) (hUV : 0 ≤ U + V * x ^ 2) (hC : 0 < C_box)
+    (h_scale : Real.sqrt ((U + V * x ^ 2) / (C_box * x ^ (-1 / 2 : ℝ) * (Real.log x) ^ 2)) ≤ L) :
+    (U + V * x ^ 2) / L ^ 2 ≤ C_box * x ^ (-1 / 2 : ℝ) * (Real.log x) ^ 2 := by
+  have hlog : 0 < Real.log x := Real.log_pos hx
+  have hden : 0 < C_box * x ^ (-1 / 2 : ℝ) * (Real.log x) ^ 2 := by positivity
+  have hsq : (U + V * x ^ 2) / (C_box * x ^ (-1 / 2 : ℝ) * (Real.log x) ^ 2) ≤ L ^ 2 := by
+    have := sq_le_sq.mpr (by
+      rw [abs_of_nonneg (Real.sqrt_nonneg _), abs_of_pos hL]
+      exact h_scale)
+    rwa [Real.sq_sqrt (div_nonneg hUV hden.le)] at this
+  rw [div_le_iff₀ (pow_pos hL 2)]
+  have hmul := (div_le_iff₀ hden).mp hsq
+  linarith
+
+/-- Minimum prime cutoff N(x) ensuring truncation deficit x - N log x ≤ x^0.5 log^2 x. -/
+theorem min_prime_cutoff_scaling (x N : ℝ)
+    (hx : 1 < x)
+    (hN : (x - x ^ (1 / 2 : ℝ) * (Real.log x) ^ 2) / Real.log x ≤ N) :
+    x - N * Real.log x ≤ x ^ (1 / 2 : ℝ) * (Real.log x) ^ 2 := by
+  have hlog : 0 < Real.log x := Real.log_pos hx
+  have hmul : x - x ^ (1 / 2 : ℝ) * (Real.log x) ^ 2 ≤ N * Real.log x :=
+    (div_le_iff₀ hlog).mp hN
+  linarith
+
+end EmergentWilson.FiniteVolume
+\end{lstlisting}
+
+\paragraph{Explicit Numerical Evaluation of Joint Scaling Thresholds ($x = 10, 10^3, 10^6$)}
+Evaluated using the physical one-loop constants from \href{https://www.iqclock.eu/publications.html}{\emph{The Physical Clock under Spatial Blocking in $SU(N)$ Lattice Yang--Mills}} (Table 1 and Table 2, p.\ 8), setting $U = |c_1|$ and $V = C_\xi^A$ with normalized envelope constant $C_{\mathrm{box}} = 1$:
+\begin{itemize}[leftmargin=1.5em,itemsep=1pt]
+    \item \textbf{$SU(2)$ Physical Constants:} $c_1 = -0.16750985$, $A = 0.12875590$, $C_\xi^A = 0.08344827$
+    \item \textbf{$SU(3)$ Physical Constants:} $c_1 = -0.33416763$, $A = 0.19313386$, $C_\xi^A = 0.33069506$
+\end{itemize}
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.25}
+\resizebox{\textwidth}{!}{\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+\textbf{\color{xisosisnavy}Gauge Group} & \textbf{\color{xisosisnavy}Cutoff $x$} & \textbf{\color{xisosisnavy}$\log x$} & \textbf{\color{xisosisnavy}RH Loop Env.} & \textbf{\color{xisosisnavy}RH Clock Env.} & \textbf{\color{xisosisnavy}Min Prime $N(x)$} & \textbf{\color{xisosisnavy}Min Box $L(x)$} \\
+\midrule
+$SU(2)$ & $10$ & $2.3026$ & $16.77$ & $1.676607$ & $-2.94 \to \mathbf{1}$ & $2.25 \to \mathbf{3}$ \\
+$SU(2)$ & $10^3$ & $6.9078$ & $1,508.95$ & $1.508947$ & $-73.68 \to \mathbf{1}$ & $235.16 \to \mathbf{236}$ \\
+$SU(2)$ & $10^6$ & $13.8155$ & $190,868.33$ & $0.190868$ & $58,566.90 \to \mathbf{58,567}$ & $661,213.53 \to \mathbf{661,214}$ \\
+\midrule
+$SU(3)$ & $10$ & $2.3026$ & $16.77$ & $1.676607$ & $-2.94 \to \mathbf{1}$ & $4.46 \to \mathbf{5}$ \\
+$SU(3)$ & $10^3$ & $6.9078$ & $1,508.95$ & $1.508947$ & $-73.68 \to \mathbf{1}$ & $468.14 \to \mathbf{469}$ \\
+$SU(3)$ & $10^6$ & $13.8155$ & $190,868.33$ & $0.190868$ & $58,566.90 \to \mathbf{58,567}$ & $1,316,275.85 \to \mathbf{1,316,276}$ \\
+\bottomrule
+\end{tabular}}
+\end{center}
+
+\newpage
+
+\subsection*{\color{xisosisnavy}A.5 Bridge Extension from Lemma 3 \& Asymptotic Continuum Limit}
+
+This section addresses two formal boundaries (Lean v4.36.0, compilation pending): (1) discharging the approximation hypothesis \texttt{h3} inside \texttt{EmergentWilson.Bridge} directly from Lemma 3's logarithmic vortex-convergence bound, and (2) proving the asymptotic \texttt{Filter.Tendsto} continuum limit for \texttt{EmergentWilson.FiniteVolume} along the scaling trajectories \texttt{N\_min(x)} and \texttt{L\_min(x)}.
+
+\subsubsection*{\color{xisosisnavy}1. Discharging \texttt{h3} via Vortex Convergence (\texttt{EmergentWilson.Bridge})}
+
+\begin{lstlisting}
+namespace EmergentWilson.Bridge
+open Asymptotics Filter Real
+
+/-- Lemma 3 (Vortex Convergence Bound): `0 ≤ ψ(x) - G(x) ≤ 0.0770 * log x + 0.0607`. -/
+def VortexConvergenceBound (G ψ : ℝ → ℝ) : Prop :=
+  ∀ᶠ x in atTop, 0 ≤ ψ x - G x ∧ ψ x - G x ≤ 0.0770 * Real.log x + 0.0607
+
+/-- Discharges `h3` directly from Lemma 3 and `log x = o(x^(1/2))`. -/
+theorem vortex_convergence_implies_h3 (G ψ : ℝ → ℝ)
+    (h_vortex : VortexConvergenceBound G ψ) :
+    (fun x => G x - ψ x) =O[atTop] (fun x => x ^ (1 / 2 : ℝ)) := by
+  have h_log : (fun x => G x - ψ x) =O[atTop] Real.log := by
+    rw [isBigO_iff]
+    refine ⟨1, ?_⟩
+    filter_upwards [h_vortex, eventually_gt_atTop (Real.exp 1)] with x hx hx_exp
+    have hlog_gt_one : 1 < Real.log x := by
+      rw [← Real.log_exp 1]; exact Real.log_lt_log (Real.exp_pos 1) hx_exp
+    have hlog_pos : 0 < Real.log x := by linarith
+    rw [Real.norm_eq_abs, Real.norm_eq_abs, abs_of_pos hlog_pos, abs_sub_comm, abs_of_nonneg hx.1]
+    nlinarith [hx.2]
+  have h_rpow : Real.log =O[atTop] (fun x => x ^ (1 / 2 : ℝ)) :=
+    (isLittleO_log_rpow_atTop (by norm_num : (0 : ℝ) < 1 / 2)).isBigO
+  exact h_log.trans h_rpow
+
+/-- Bridge Theorem with `h3` discharged from Lemma 3 (still assumes Rules 1 and 3 via `h_vortex`). -/
+theorem rg_arithmetic_clock_stability_iff_rh_of_vortex_bound (G ψ : ℝ → ℝ)
+    (h_vortex : VortexConvergenceBound G ψ) :
+    ((fun x => arithmeticClock G x - 1) =O[atTop]
+      (fun x => x ^ (-1 / 2 : ℝ) * (Real.log x) ^ 2)) ↔
+    ((fun x => ψ x - x) =O[atTop]
+      (fun x => x ^ (1 / 2 : ℝ) * (Real.log x) ^ 2)) :=
+  (arithmetic_clock_stability_iff_loop_bound G).trans
+    (frontier_equivalence_iff_rh G ψ (vortex_convergence_implies_h3 G ψ h_vortex))
+
+end EmergentWilson.Bridge
+\end{lstlisting}
+
+\subsubsection*{\color{xisosisnavy}2. Asymptotic Continuum Limit Along Scaling Trajectories (\texttt{EmergentWilson.FiniteVolume})}
+
+\begin{lstlisting}
+namespace EmergentWilson.FiniteVolume
+open Asymptotics Filter Real Topology
+
+noncomputable def N_min (x : ℝ) : ℝ :=
+  (x - x ^ (1 / 2 : ℝ) * (Real.log x) ^ 2) / Real.log x
+
+noncomputable def L_min (U V C_box x : ℝ) : ℝ :=
+  Real.sqrt ((U + V * x ^ 2) / (C_box * x ^ (-1 / 2 : ℝ) * (Real.log x) ^ 2))
+
+/-- Normalized joint clock error along `N(x) ≥ N_min(x)` and `L(x) ≥ L_min(x)`. -/
+theorem normalized_joint_error_isBigO
+    (G_inf G_N c_L c : ℝ → ℝ) (N L : ℝ → ℝ) (U V C_box : ℝ)
+    (hU : 0 < U) (hV : 0 ≤ V) (hC : 0 < C_box)
+    (h_box_traj : ∀ᶠ x in atTop, |c_L x - c x| ≤ (U + V * x ^ 2) / (L x) ^ 2)
+    (h_prime_traj : ∀ᶠ x in atTop, |G_N x - G_inf x| ≤ x - N x * Real.log x)
+    (h_rh_traj : ∀ᶠ x in atTop, |G_inf x - x| ≤ x ^ (1 / 2 : ℝ) * (Real.log x) ^ 2)
+    (hL_scale : ∀ᶠ x in atTop, L_min U V C_box x ≤ L x)
+    (hN_scale : ∀ᶠ x in atTop, N_min x ≤ N x) :
+    (fun x => |G_N x / x - 1| + |c_L x - c x|) =O[atTop]
+      (fun x => x ^ (-1 / 2 : ℝ) * (Real.log x) ^ 2) := by
+  rw [isBigO_iff]
+  refine ⟨2 + C_box, ?_⟩
+  filter_upwards [h_box_traj, h_prime_traj, h_rh_traj, hL_scale, hN_scale,
+    eventually_gt_atTop (1 : ℝ)] with x hbox hprime hrh hL hN hx
+  have hx_pos : 0 < x := by linarith
+  have hx_ne : x ≠ 0 := hx_pos.ne'
+  have hlog_pos : 0 < Real.log x := Real.log_pos hx
+  have h_env_pos : 0 < x ^ (-1 / 2 : ℝ) * (Real.log x) ^ 2 := by positivity
+  have h_prime_bound : x - N x * Real.log x ≤ x ^ (1 / 2 : ℝ) * (Real.log x) ^ 2 := by
+    unfold N_min at hN
+    have hmul := (div_le_iff₀ hlog_pos).mp hN; linarith
+  have hUV : 0 < U + V * x ^ 2 := by positivity
+  have hden : 0 < C_box * x ^ (-1 / 2 : ℝ) * (Real.log x) ^ 2 := by positivity
+  have hL_pos : 0 < L x := lt_of_lt_of_le (Real.sqrt_pos.mpr (div_pos hUV hden)) hL
+  have h_box_bound : (U + V * x ^ 2) / (L x) ^ 2 ≤ C_box * x ^ (-1 / 2 : ℝ) * (Real.log x) ^ 2 := by
+    have h_sq : (U + V * x ^ 2) / (C_box * x ^ (-1 / 2 : ℝ) * (Real.log x) ^ 2) ≤ (L x) ^ 2 := by
+      have h1 : (L_min U V C_box x) ^ 2 ≤ (L x) ^ 2 := by gcongr; exact Real.sqrt_nonneg _
+      unfold L_min at h1; rwa [Real.sq_sqrt (div_nonneg hUV.le hden.le)] at h1
+    rw [div_le_iff₀ (pow_pos hL_pos 2)]
+    have hmul := (div_le_iff₀ hden).mp h_sq; linarith
+  have h_unnorm := joint_finite_volume_error_bound G_inf G_N c_L c x (N x) (L x) U V hbox hprime hrh
+  have h_clock_eq : |G_N x / x - 1| = x⁻¹ * |G_N x - x| := by
+    have : G_N x / x - 1 = x⁻¹ * (G_N x - x) := by field_simp [hx_ne]; ring
+    rw [this, abs_mul, abs_of_pos (inv_pos.mpr hx_pos)]
+  have h_rpow_id : x⁻¹ * (x ^ (1 / 2 : ℝ) * (Real.log x) ^ 2) = x ^ (-1 / 2 : ℝ) * (Real.log x) ^ 2 := by
+    rw [← mul_assoc, ← rpow_neg_one hx_pos.le, ← rpow_add hx_pos]; norm_num
+  rw [Real.norm_eq_abs, Real.norm_eq_abs, abs_of_nonneg (by positivity), abs_of_pos h_env_pos, h_clock_eq]
+  have hx_inv_le_one : x⁻¹ ≤ 1 := inv_le_one_of_one_le₀ hx.le
+  have h_step1 : x⁻¹ * |G_N x - x| + |c_L x - c x| ≤ x⁻¹ * (|G_N x - x| + |c_L x - c x|) := by
+    nlinarith [abs_nonneg (c_L x - c x)]
+  calc x⁻¹ * |G_N x - x| + |c_L x - c x|
+    _ ≤ x⁻¹ * (|G_N x - x| + |c_L x - c x|) := h_step1
+    _ ≤ x⁻¹ * (2 * (x ^ (1 / 2 : ℝ) * (Real.log x) ^ 2) + C_box * x ^ (-1 / 2 : ℝ) * (Real.log x) ^ 2) := by
+        gcongr; linarith
+    _ = (2 + C_box * x⁻¹) * (x ^ (-1 / 2 : ℝ) * (Real.log x) ^ 2) := by
+        calc x⁻¹ * (2 * (x ^ (1 / 2 : ℝ) * (Real.log x) ^ 2) + C_box * x ^ (-1 / 2 : ℝ) * (Real.log x) ^ 2)
+          _ = 2 * (x⁻¹ * (x ^ (1 / 2 : ℝ) * (Real.log x) ^ 2)) + C_box * x⁻¹ * (x ^ (-1 / 2 : ℝ) * (Real.log x) ^ 2) := by ring
+          _ = (2 + C_box * x⁻¹) * (x ^ (-1 / 2 : ℝ) * (Real.log x) ^ 2) := by rw [h_rpow_id]; ring
+    _ ≤ (2 + C_box) * (x ^ (-1 / 2 : ℝ) * (Real.log x) ^ 2) := by nlinarith
+
+theorem riemann_clock_envelope_tendsto_zero :
+    Tendsto (fun x : ℝ => x ^ (-1 / 2 : ℝ) * (Real.log x) ^ 2) atTop (𝓝 0) := by
+  have h_eq : ∀ᶠ x : ℝ in atTop, x ^ (-1 / 2 : ℝ) * (Real.log x) ^ 2 = (Real.log x / x ^ (1 / 4 : ℝ)) ^ 2 := by
+    filter_upwards [eventually_gt_atTop (0 : ℝ)] with x hx
+    rw [div_pow, ← rpow_natCast (x ^ (1 / 4 : ℝ)) 2, ← rpow_mul hx.le]; norm_num
+    rw [div_eq_mul_inv, ← rpow_neg hx.le]; ring
+  rw [tendsto_congr' h_eq]
+  have h_div : Tendsto (fun x : ℝ => Real.log x / x ^ (1 / 4 : ℝ)) atTop (𝓝 0) :=
+    (isLittleO_log_rpow_atTop (by norm_num : (0 : ℝ) < 1 / 4)).tendsto_div_nhds_zero
+  simpa using h_div.pow 2
+
+/-- Main Asymptotic Convergence Theorem: joint finite-volume clock error → 0 as x → ∞. -/
+theorem joint_finite_volume_clock_tendsto_zero
+    (G_inf G_N c_L c : ℝ → ℝ) (N L : ℝ → ℝ) (U V C_box : ℝ)
+    (hU : 0 < U) (hV : 0 ≤ V) (hC : 0 < C_box)
+    (h_box_traj : ∀ᶠ x in atTop, |c_L x - c x| ≤ (U + V * x ^ 2) / (L x) ^ 2)
+    (h_prime_traj : ∀ᶠ x in atTop, |G_N x - G_inf x| ≤ x - N x * Real.log x)
+    (h_rh_traj : ∀ᶠ x in atTop, |G_inf x - x| ≤ x ^ (1 / 2 : ℝ) * (Real.log x) ^ 2)
+    (hL_scale : ∀ᶠ x in atTop, L_min U V C_box x ≤ L x)
+    (hN_scale : ∀ᶠ x in atTop, N_min x ≤ N x) :
+    Tendsto (fun x => |G_N x / x - 1| + |c_L x - c x|) atTop (𝓝 0) :=
+  (normalized_joint_error_isBigO G_inf G_N c_L c N L U V C_box
+    hU hV hC h_box_traj h_prime_traj h_rh_traj hL_scale hN_scale).trans_tendsto
+    riemann_clock_envelope_tendsto_zero
+
+end EmergentWilson.FiniteVolume
+\end{lstlisting}
+
+\end{document}

@@ -1,0 +1,450 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2.2cm,top=2.4cm,bottom=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\usepackage{fancyhdr}
+\usepackage{enumitem}
+\usepackage{hyperref}
+
+\definecolor{xisosisnavy}{HTML}{1B365D}
+\definecolor{xisosisgold}{HTML}{8A6D3B}
+\definecolor{xisosisslate}{HTML}{4A5568}
+\definecolor{boxbg}{HTML}{F7FAFC}
+\definecolor{caveatbg}{HTML}{FFFBEB}
+\definecolor{caveatborder}{HTML}{D97706}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=xisosisnavy,
+    urlcolor=xisosisnavy,
+    citecolor=xisosisnavy
+}
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+\fancyhead[R]{\scriptsize\sffamily\color{xisosisslate} XISOSIS $\cdot$ MATHEMATICAL PHYSICS \& FORMAL VERIFICATION}
+\fancyfoot[C]{\scriptsize\sffamily\color{xisosisslate} From Spatial Blocking to Prime Counting $\cdot$ Cooperman \& Petrunina V.V. Synthesis (2026) --- Page \thepage}
+
+\fancypagestyle{firstpage}{
+    \fancyhf{}
+    \renewcommand{\headrulewidth}{0pt}
+    \renewcommand{\footrulewidth}{0.4pt}
+    \fancyfoot[C]{\scriptsize\sffamily\color{xisosisslate} From Spatial Blocking to Prime Counting $\cdot$ Cooperman \& Petrunina V.V. Synthesis (2026) --- Page \thepage}
+}
+
+\newtcolorbox{execbox}{
+    colback=boxbg,
+    colframe=xisosisnavy,
+    boxrule=0pt,
+    leftrule=3pt,
+    arc=0pt,
+    left=10pt,
+    right=10pt,
+    top=8pt,
+    bottom=8pt
+}
+
+\newtcolorbox{eqbox}{
+    colback=boxbg,
+    colframe=xisosisslate!30,
+    boxrule=0.5pt,
+    arc=2pt,
+    left=8pt,
+    right=8pt,
+    top=6pt,
+    bottom=6pt
+}
+
+\newtcolorbox{caveatbox}{
+    colback=caveatbg,
+    colframe=caveatborder,
+    boxrule=0.5pt,
+    leftrule=3pt,
+    arc=2pt,
+    left=10pt,
+    right=10pt,
+    top=7pt,
+    bottom=7pt
+}
+
+\begin{document}
+\thispagestyle{firstpage}
+\vspace*{0.3cm}
+\begin{center}
+{\sffamily\bfseries\color{kicker}\large X\,I\,S\,O\,S\,I\,S \enspace$\cdot$\enspace I\,N\,S\,T\,I\,T\,U\,T\,I\,O\,N\,A\,L\enspace R\,E\,S\,E\,A\,R\,C\,H\enspace P\,A\,P\,E\,R}\\[0.9cm]
+{\fontsize{24}{34}\selectfont\bfseries\color{white}
+THE RIEMANN HYPOTHESIS\\
+AS A CORRECTION-TO-SCALING\\
+SPECTRUM: SU(2) WILSON-LOOP\\
+CLOCKS AND THE ZEROS OF $\boldsymbol{\zeta(s)}$\par}
+\end{center}
+\vspace{0.6cm}
+{\fontsize{11.5}{17.5}\selectfont
+\noindent\textbf{\color{white}Abstract.} \emph{From Quantum Mechanics to Prime Counting: $SU(2)$ Wilson Loops and the Riemann Hypothesis} built an explicit lattice of SU(2) Wilson loops whose averaged traces give a prime count $\bar G_\infty(x)$ that tracks Chebyshev's $\psi(x)$ to within $O(\log x)$. Here we normalize it into an arithmetic clock $c_{\mathrm{arith}}(x) = \bar G_\infty(x)/x$ and read it in the language of the renormalization group used for spatial blocking in \href{https://www.iqclock.eu/publications.html}{\emph{The Physical Clock under Spatial Blocking in $SU(N)$ Lattice Yang--Mills}}. Under the two structural rules of the model, the clock has zero drift, $c_{\mathrm{arith}}(x) \to 1$, unconditionally, by the prime number theorem. Its deviation from unit speed is governed by an exact correction-to-scaling spectrum $\{\rho - 1\}$, one exponent for each non-trivial zero $\rho$ of $\zeta(s)$, whose imaginary parts produce log-periodic oscillations. The Riemann hypothesis is exactly the statement that every exponent has real part $-\tfrac12$, so that the clock converges at the optimal square-root rate; a Lean~4 bridge theorem records this equivalence. With holonomies drawn from the Wilson measure at coupling $\beta$, the clock runs at speed $I_2(2\beta)/I_1(2\beta)$ while its exponents and RH criterion stay universal; at $\beta = 0$ (the Sato--Tate law) it stops.\par}
+\vspace{0.6cm}
+\begin{center}
+{\fontsize{11.5}{16}\selectfont\bfseries\color{white}The paper answers two questions directly. What is the exact scaling content of the\\ Wilson-loop clock? What does it establish about the classical Riemann hypothesis?\par}
+\vspace{0.9cm}
+{\fontsize{15}{18}\selectfont\bfseries\color{white}Roger Cooperman}\\[2pt]
+{\color{linkblue}https://orcid.org/0009-0009-5011-2135}\\[10pt]
+{\fontsize{15}{18}\selectfont\bfseries\color{white}A.E. Petrunina V.V.}\\[2pt]
+{\color{linkblue}https://orcid.org/0009-0002-4595-736X}\\[14pt]
+{\large Vienna $\cdot$ 18 December 2026}\\[14pt]
+GitHub\enspace{\bfseries\color{kicker}[GITHUB PLACEHOLDER]}\\[3pt]
+DOI\enspace{\bfseries\color{kicker}[DOI PLACEHOLDER]}
+\end{center}
+\newpage
+\begin{tcolorbox}[colback=boxbg,colframe=xisosisslate!30,boxrule=0.6pt,arc=3pt,left=10pt,right=10pt,top=8pt,bottom=8pt]
+\textbf{\large\color{xisosisnavy}Table of Contents}\\[6pt]
+\small
+\begin{tabularx}{\textwidth}{@{}Xr@{}}
+\hyperref[toc:0]{\textbf{\color{xisosisnavy}Part I: Mathematical Bridge Between Spatial Blocking and the Riemann Hypothesis}} & \hyperref[toc:0]{\textcolor{xisosisslate}{Section 1\enspace p.\,\pageref*{toc:0}}} \\
+\hyperref[toc:1]{\quad 1. The Core Mapping: Blocking Trajectory $\leftrightarrow$ Prime Bouquet} & \hyperref[toc:1]{\textcolor{xisosisslate}{1.1\enspace p.\,\pageref*{toc:1}}} \\
+\hyperref[toc:2]{\quad 2. Deriving the RH Criterion as a Correction-to-Scaling Spectrum (Proposition 1.1 to Remark 1.9)} & \hyperref[toc:2]{\textcolor{xisosisslate}{1.2\enspace p.\,\pageref*{toc:2}}} \\
+\hyperref[toc:3]{\quad 3. Summary of the Combined Result \& Methodological Caveat} & \hyperref[toc:3]{\textcolor{xisosisslate}{1.3\enspace p.\,\pageref*{toc:3}}} \\[4pt]
+\hyperref[toc:4]{\textbf{\color{xisosisnavy}Part II: Four Emergent Theoretical \& Formal-Verification Results}} & \hyperref[toc:4]{\textcolor{xisosisslate}{Section 2\enspace p.\,\pageref*{toc:4}}} \\
+\hyperref[toc:5]{\quad 1. A Proposed RG Mechanism for Prime-Power Spectral Isolation (\emph{From Quantum Mechanics to Prime Counting: $SU(2)$ Wilson Loops and the Riemann Hypothesis}'s Open Problem)} & \hyperref[toc:5]{\textcolor{xisosisslate}{2.1\enspace p.\,\pageref*{toc:5}}} \\
+\hyperref[toc:6]{\quad 2. An Exact Arithmetic Renormalization Trajectory with Optimal Scaling Control} & \hyperref[toc:6]{\textcolor{xisosisslate}{2.2\enspace p.\,\pageref*{toc:6}}} \\
+\hyperref[toc:7]{\quad 3. Finite-Volume Deficit Bounds for $SU(2)$ Lattice Observables} & \hyperref[toc:7]{\textcolor{xisosisslate}{2.3\enspace p.\,\pageref*{toc:7}}} \\
+\hyperref[toc:8]{\quad 4. A Unified Lean 4 Verification Pipeline (\texttt{W2.Common} $\to$ \texttt{EmergentWilson})} & \hyperref[toc:8]{\textcolor{xisosisslate}{2.4\enspace p.\,\pageref*{toc:8}}} \\[4pt]
+\hyperref[toc:9]{\textbf{\color{xisosisnavy}Part III: Summary Comparison Matrix \& Program Roadmap}} & \hyperref[toc:9]{\textcolor{xisosisslate}{Section 3\enspace p.\,\pageref*{toc:9}}} \\[4pt]
+\hyperref[toc:10]{\textbf{\color{xisosisnavy}Part IV: Consolidated Bibliography \& Repository References}} & \hyperref[toc:10]{\textcolor{xisosisslate}{Section 4\enspace p.\,\pageref*{toc:10}}} \\[4pt]
+\hyperref[toc:11]{\textbf{\color{xisosisnavy}Appendix A: Explicit Lean 4 Theorem Code \& Cross-Workspace Bridge (A.1--A.5)}} & \hyperref[toc:11]{\textcolor{xisosisslate}{Appendix A\enspace p.\,\pageref*{toc:11}}} \\
+\hyperref[toc:12]{\textbf{\color{xisosisnavy}Appendix B: Impact of Discharging Open Constructive Yang--Mills and RG Hypotheses}} & \hyperref[toc:12]{\textcolor{xisosisslate}{Appendix B\enspace p.\,\pageref*{toc:12}}} \\
+\end{tabularx}
+\end{tcolorbox}
+
+\newpage
+
+\phantomsection\label{toc:0}\pdfbookmark[0]{Part I: Mathematical Bridge}{bm:0}
+\section*{\color{xisosisnavy}Part I: Mathematical Bridge Between Spatial Blocking and the Riemann Hypothesis}
+
+To formulate a mathematical bridge that brings the Riemann Hypothesis (RH) into the spatial blocking framework of \href{https://www.iqclock.eu/publications.html}{\emph{The Physical Clock under Spatial Blocking in $SU(N)$ Lattice Yang--Mills}} using the exact theorems of \emph{From Quantum Mechanics to Prime Counting: $SU(2)$ Wilson Loops and the Riemann Hypothesis}, we map the renormalization group (RG) trajectory of \href{https://www.iqclock.eu/publications.html}{\emph{The Physical Clock under Spatial Blocking in $SU(N)$ Lattice Yang--Mills}} onto the prime-indexed $SU(2)$ Wilson ensemble of \emph{From Quantum Mechanics to Prime Counting: $SU(2)$ Wilson Loops and the Riemann Hypothesis}.
+
+\phantomsection\label{toc:1}\pdfbookmark[1]{1.1 Core Mapping}{bm:1}
+\subsection*{\color{xisosisnavy}1. The Core Mapping: Blocking Trajectory $\leftrightarrow$ Prime Bouquet}
+
+In \href{https://www.iqclock.eu/publications.html}{\emph{The Physical Clock under Spatial Blocking in $SU(N)$ Lattice Yang--Mills}}, we track a physical clock $c(x_k)$ along a sequence of factor-two spatial blocking steps $a_k \to a_{k+1} = 2a_k$ with running squared couplings $x_k = g_k^2$. To embed the arithmetic structure of \emph{From Quantum Mechanics to Prime Counting: $SU(2)$ Wilson Loops and the Riemann Hypothesis} into this RG flow:
+
+\begin{enumerate}[leftmargin=1.5em,itemsep=3pt]
+    \item \textbf{Specialize the Gauge Group:} Set $N = 2$ in \href{https://www.iqclock.eu/publications.html}{\emph{The Physical Clock under Spatial Blocking in $SU(N)$ Lattice Yang--Mills}} so the lattice gauge group is $SU(2)$, matching the gauge group of the prime-indexed $2$-complex $\Lambda_N$ in \emph{From Quantum Mechanics to Prime Counting: $SU(2)$ Wilson Loops and the Riemann Hypothesis}.
+    \item \textbf{Identify Scales with Primes:} Map the $k$-th spatial blocking step (or a sub-trajectory indexed by $k = 1, \dots, N$) to the $k$-th prime $p_k$, assigning each elementary blocking cell a geodesic length $\ell(Y_k) = \log p_k$ rather than a uniform dyadic length $\log 2$.
+    \item \textbf{Define the Wilson-Loop Clock:} Replace the local centre-neutral glueball clock $c(x)$ of \href{https://www.iqclock.eu/publications.html}{\emph{The Physical Clock under Spatial Blocking in $SU(N)$ Lattice Yang--Mills}} (Section 4) with the normalized infinite-volume Wilson-loop prime observable from \emph{From Quantum Mechanics to Prime Counting: $SU(2)$ Wilson Loops and the Riemann Hypothesis}:
+    \begin{eqbox}
+    \[
+        c_{\mathrm{arith}}(x) := \frac{G_\infty(x)}{x}
+    \]
+    \end{eqbox}
+    where $G_\infty(x)$ is the ensemble average of normalized $SU(2)$ Wilson traces $\chi_U(Y_k^m)$ over all closed prime-power cycles $p_k^m \le x$.
+\end{enumerate}
+
+\phantomsection\label{toc:2}\pdfbookmark[1]{1.2 Correction-to-Scaling Spectrum}{bm:2}
+\subsection*{\color{xisosisnavy}2. Deriving the RH Criterion as a Correction-to-Scaling Spectrum}
+
+In \href{https://www.iqclock.eu/publications.html}{\emph{The Physical Clock under Spatial Blocking in $SU(N)$ Lattice Yang--Mills}}, the central problem is controlling the accumulated clock error along an RG trajectory near its continuum fixed point. Substituting the exact theorems of \emph{From Quantum Mechanics to Prime Counting: $SU(2)$ Wilson Loops and the Riemann Hypothesis} into \href{https://www.iqclock.eu/publications.html}{\emph{The Physical Clock under Spatial Blocking in $SU(N)$ Lattice Yang--Mills}}'s error-control machinery cleanly separates \textbf{asymptotic drift} from \textbf{subleading scaling corrections}. We state the results as numbered propositions with proofs.
+
+\noindent\textbf{Notation and standing assumptions.} Write $L_k = \log p_k$ for the length of the primitive loop $\gamma_k$ attached to the $k$-th prime, $\bar G_\infty(x)$ for the infinite-volume Wilson-loop prime count of \PaperI, and $c_{\mathrm{arith}}(x) := \bar G_\infty(x)/x$ for the arithmetic clock. Rules 1 and 3 of \PaperI\ are assumed throughout this section; Lemma 3, Theorem 5A and Theorem 6 below refer to that paper. For mixed (multi-prime) words we use one further hypothesis, stated explicitly.
+
+\medskip
+\noindent\textbf{Hypothesis (A) (area law).} There are constants $C > 0$ and $\sigma = \sigma(\beta) > 0$ such that, for every word $\gamma_j^{m}\gamma_k^{n}$ with $j \ne k$ and $m, n \ge 1$,
+\[
+\bigl|\mathbb{E}_{\mu_\beta}[\chi_U(\gamma_j^{m}\gamma_k^{n})]\bigr| \le C\,\exp\!\bigl(-\sigma\, mn\, L_j L_k\bigr),
+\]
+the exponent being the area $A(m,n) = (mL_j)(nL_k)$ of the minimal commutator surface. Area-law bounds of this type are proved at strong coupling (small $\beta$); whether they hold at the critical coupling $\beta_c$ of Rule 3 is open.
+
+\medskip
+\noindent\textbf{Context.} To transfer a clock estimate across scales, \PaperII\ (\texttt{transfer\_bound}, Section 8) needs Peierls-type bounds that damp multi-scale defects. Proposition 1.1 supplies the arithmetic analogue: under Hypothesis (A), every mode that mixes two primes is damped.
+
+\begin{tcolorbox}[colback=boxbg,colframe=xisosisslate!60!black,boxrule=0.5pt,arc=2pt]
+\noindent\textbf{\color{xisosisnavy}Proposition 1.1 (Area-law damping of two-prime modes).} Assume Hypothesis (A).
+\begin{enumerate}[label=(\alph*),leftmargin=1.6em,itemsep=2pt]
+\item \emph{(Primes 2 and 3.)} The commutator series
+\[
+Z_{\mathrm{comm}}(s) = \sum_{m,n\ge1} (mL_1 + nL_2)\,\mathbb{E}_{\mu_\beta}[\chi_U(\gamma_1^{m}\gamma_2^{n})]\,2^{-ms}3^{-ns}
+\]
+converges absolutely and locally uniformly, and is holomorphic, in the half-plane $\operatorname{Re}(s) > -\tfrac12\sigma\log 2$. In particular it has no poles in the strip $\tfrac12 < \operatorname{Re}(s) < 1$.
+\item \emph{(Threshold.)} If $\sigma \ge 1/(2\log 3) \approx 0.4551$, then $\sigma n \log 3 \ge \tfrac12$ for every $n \ge 1$: the damping factor of each mode $(m,n)$ is at most $2^{-m/2}$.
+\item \emph{(All pairs, uniformly in $N$.)} If $\sigma \ge 1/(2\log 2) \approx 0.7213$, the two-prime remainder
+\[
+E_2^{(N)}(s) = \sum_{1 \le j < k \le N}\ \sum_{m,n\ge1} (mL_j + nL_k)\,\mathbb{E}_{\mu_\beta}[\chi_U(\gamma_j^{m}\gamma_k^{n})]\,p_j^{-ms}p_k^{-ns}
+\]
+converges absolutely in $\operatorname{Re}(s) > \tfrac12$, with a bound independent of $N$, and its limit $E_2^{(\infty)}$ is holomorphic there.
+\end{enumerate}
+\end{tcolorbox}
+\begin{proof}
+(a) Put $\sigma_s = \operatorname{Re}(s)$. By Hypothesis (A) the $(m,n)$ term is at most $C(mL_1 + nL_2)\exp(-E_{m,n})$ with $E_{m,n} = m\sigma_sL_1 + n\sigma_sL_2 + \sigma mnL_1L_2$. For $\sigma_s \ge 0$ the exponent is at least $\sigma mn L_1 L_2 \ge \tfrac12\sigma L_1L_2(m+n)$. For $\sigma_s < 0$ use $mn \ge \tfrac12(m+n)$ for $m,n \ge 1$:
+\[
+E_{m,n} \ge mL_1\bigl(\sigma_s + \tfrac12\sigma L_2\bigr) + nL_2\bigl(\sigma_s + \tfrac12\sigma L_1\bigr) \ge \bigl(\sigma_s + \tfrac12\sigma L_1\bigr)(mL_1 + nL_2),
+\]
+since $L_1 < L_2$. If $\sigma_s > -\tfrac12\sigma L_1$ the right side is $\delta(m+n)$ with $\delta > 0$, and $\sum_{m,n}(mL_1+nL_2)e^{-\delta(m+n)} < \infty$. The bound is uniform on compact subsets, so the sum is holomorphic there.
+
+(b) From $\sigma \ge 1/(2\log 3)$ and $n \ge 1$, $\sigma n\log 3 \ge \sigma\log 3 \ge \tfrac12$. Hence $\exp(-\sigma mnL_1L_2) = 2^{-\sigma mn\log 3} \le 2^{-m/2}$ (Lean: \texttt{tension\_threshold}).
+
+(c) Let $\sigma_s > \tfrac12$. Since $L_j \ge \log 2$ and $\sigma\log 2 \ge \tfrac12$, we have $\sigma L_j \ge \tfrac12$, so $\exp(-\sigma mnL_jL_k) = p_k^{-\sigma mnL_j} \le p_k^{-\sigma L_j}\,p_k^{-(mn-1)/2}$. The $(m,n)$ term is therefore at most
+\[
+\begin{aligned}&C(mL_j + nL_k)\,p_j^{-m\sigma_s}\,p_k^{-n\sigma_s - \sigma L_j - (mn-1)/2}\\ &\qquad\le C(m+n)(L_j + L_k)\,2^{-(m-1)\sigma_s - (n-1)\sigma_s - (mn-1)/2}\; p_j^{-\sigma_s}p_k^{-\sigma_s - \sigma L_j}.\end{aligned}
+\]
+Summing over $m,n \ge 1$ gives a constant $K(\sigma_s)$ times $(L_j + L_k)\,p_j^{-\sigma_s}p_k^{-\sigma_s-\sigma L_j}$. For fixed $j$, the exponent $a_j = \sigma_s + \sigma L_j$ exceeds $1$, and Chebyshev's bound gives $\sum_{p > p_j}(\log p)\,p^{-a_j} \le K'\,p_j^{1-a_j}/(a_j - 1)$ and similarly without the logarithm. Hence the $j$-th row is at most $K''\,L_j\,p_j^{1 - 2\sigma_s - \sigma\log p_j}$, and $\sum_j L_j\,p_j^{1-2\sigma_s-\sigma\log p_j} < \infty$ because $\sigma \log p_j \to \infty$. All terms are non-negative, so the bound holds for every $N$ and for $N = \infty$; local uniformity gives holomorphy.
+\end{proof}
+\noindent\emph{Remark.} Proposition 1.1 proposes a mechanism for Rule 1 (prime-power spectral isolation) but does not prove it. Words involving three or more distinct primes need a polymer expansion in which area beats walk entropy, and Hypothesis (A) is proved only at strong coupling. Damping makes mixed words small, not zero, so Rule 1 would hold up to an error term.
+
+\medskip
+\noindent\textbf{Context.} \PaperII\ (\texttt{ClockRegularityHyp}, Definition B.2) asks the running clock to satisfy a uniform remainder bound (\texttt{hasRemainder}). The arithmetic clock satisfies an analogous statement.
+
+\begin{tcolorbox}[colback=boxbg,colframe=xisosisslate!60!black,boxrule=0.5pt,arc=2pt]
+\noindent\textbf{\color{xisosisnavy}Corollary 1.2 (Unconditional zero drift).} Under Rules 1 and 3, for all $x \ge 2$,
+\[
+0 \le \frac{\psi(x)}{x} - c_{\mathrm{arith}}(x) \le \frac{0.0770\log x + 0.0607}{x},
+\]
+and consequently $c_{\mathrm{arith}}(x) \to 1$ as $x \to \infty$, without assuming RH.
+\end{tcolorbox}
+\begin{proof}
+At the critical coupling of Rule 3, vortex piercing multiplies odd windings by $1 - 2p_k^{-4}$ and leaves even windings at $1$, and Lemma 3 of \PaperI\ gives $0 \le \psi(x) - \bar G_\infty(x) \le 0.0770\log x + 0.0607$. Dividing by $x > 0$ gives the displayed inequality. Its right side tends to $0$, and $\psi(x)/x \to 1$ by the prime number theorem, so $c_{\mathrm{arith}}(x) \to 1$.
+\end{proof}
+\noindent\emph{Remark.} Corollary 1.2 is an \emph{analogue} of \texttt{hasRemainder}, not an instance of it: \texttt{hasRemainder} bounds a clock as the coupling $x = g^2 \to 0$, whereas here $x$ is a prime-counting cutoff tending to $\infty$.
+
+\begin{tcolorbox}[colback=boxbg,colframe=xisosisslate!60!black,boxrule=0.5pt,arc=2pt]
+\noindent\textbf{\color{xisosisnavy}Theorem 1.3 (Correction-to-scaling expansion).} Under Rules 1 and 3, for every $x \ge 2$,
+\[
+c_{\mathrm{arith}}(x) - 1 = -\lim_{T\to\infty}\sum_{|\gamma| < T}\frac{x^{\rho-1}}{\rho} + \mathcal{E}(x), \qquad |\mathcal{E}(x)| \le \frac{0.577\log x + 2.05}{x},
+\]
+where $\rho = \beta + i\gamma$ runs over the non-trivial zeros of $\zeta(s)$, counted with multiplicity. Thus the set $\{\rho - 1\}$ is the exact correction-to-scaling spectrum of the Wilson-loop clock, whether or not RH holds; the trivial zeros $-2, -4, \dots$ contribute the subleading exponents $-3, -5, \dots$ contained in $\mathcal{E}$.
+\end{tcolorbox}
+\begin{proof}
+Let $\psi_0(x) = \psi(x) - \tfrac12\Lambda(x)$, which differs from $\psi$ only at prime powers, where $0 \le \tfrac12\Lambda(x) \le \tfrac12\log x$. The von Mangoldt explicit formula states that for $x > 1$
+\[
+\psi_0(x) = x - \lim_{T\to\infty}\sum_{|\gamma|<T}\frac{x^{\rho}}{\rho} - \log 2\pi - \tfrac12\log\bigl(1 - x^{-2}\bigr),
+\]
+where $-\tfrac12\log(1 - x^{-2}) = \sum_{n\ge1} x^{-2n}/(2n)$ is the contribution of the trivial zeros. Write $\bar G_\infty = \psi_0 + \tfrac12\Lambda - (\psi - \bar G_\infty)$ and divide by $x$. The remainder $\mathcal{E}(x)$ collects $\tfrac12\Lambda(x)/x$, $-(\psi - \bar G_\infty)(x)/x$, $-\log(2\pi)/x$ and $-\tfrac12\log(1 - x^{-2})/x$. For $x \ge 2$ these are bounded in absolute value by $\tfrac12\log x/x$, $(0.0770\log x + 0.0607)/x$ (Lemma 3), $1.8379/x$ and $\tfrac12\log\tfrac43/x \le 0.1439/x$. Adding gives $|\mathcal{E}(x)| \le (0.577\log x + 2.05)/x$. Each term $x^{\rho-1}/\rho$ has modulus $x^{\beta-1}/|\rho|$ and phase $\gamma\log x$, which is the stated reading of the real and imaginary parts.
+\end{proof}
+\noindent\emph{Reading.} The real part $\beta - 1$ of each exponent sets the power-law decay of its correction; the imaginary part $\gamma$ produces a log-periodic oscillation $x^{i\gamma} = e^{i\gamma\log x}$ at the heights $\gamma_1 \approx 14.13$, $\gamma_2 \approx 21.02$, $\gamma_3 \approx 25.01$, \dots, the signature of discrete scale invariance arising from the discrete length spectrum $L_k = \log p_k$.
+
+\begin{tcolorbox}[colback=boxbg,colframe=xisosisslate!60!black,boxrule=0.5pt,arc=2pt]
+\noindent\textbf{\color{xisosisnavy}Corollary 1.4 (Square-root scaling is the Riemann hypothesis).} Under Rules 1 and 3,
+\[
+\begin{aligned}
+|c_{\mathrm{arith}}(x) - 1| = O(x^{-1/2}\log^2 x) &\iff |\bar G_\infty(x) - x| = O(x^{1/2}\log^2 x)\\
+&\iff |\psi(x) - x| = O(x^{1/2}\log^2 x) \iff \mathrm{RH}.
+\end{aligned}
+\]
+\end{tcolorbox}
+\begin{proof}
+The first equivalence is multiplication or division by $x > 0$ (Lean: \texttt{arithmetic\_clock\_stability\_iff\_loop\_bound}). By Lemma 3, $\bar G_\infty - \psi = O(\log x)$, which is $O(x^{1/2})$; Theorem 5A (\texttt{frontier\_equivalence\_iff\_rh}) then gives the second equivalence. The third is von Koch's theorem.
+\end{proof}
+
+\begin{tcolorbox}[colback=boxbg,colframe=xisosisslate!60!black,boxrule=0.5pt,arc=2pt]
+\noindent\textbf{\color{xisosisnavy}Corollary 1.5 (No correction slower than $x^{-1/2+\varepsilon}$).} Under Rules 1 and 3, RH holds if and only if $c_{\mathrm{arith}}(x) - 1 = O(x^{-1/2+\varepsilon})$ for every $\varepsilon > 0$; equivalently, every non-trivial correction-to-scaling exponent has $\operatorname{Re}(\rho - 1) = -\tfrac12$.
+\end{tcolorbox}
+\begin{proof}
+If RH holds, Corollary 1.4 gives $c_{\mathrm{arith}}(x) - 1 = O(x^{-1/2}\log^2 x) = O(x^{-1/2+\varepsilon})$. Conversely, suppose the bound holds for some $\varepsilon > 0$. Multiplying by $x$ and using Lemma 3 gives $\psi(x) - x = O(x^{1/2+\varepsilon})$. For $\operatorname{Re}(s) > 1$, partial summation gives
+\[
+-\frac{\zeta'(s)}{\zeta(s)} - \frac{s}{s-1} = s\int_1^\infty \bigl(\psi(u) - u\bigr)\,u^{-s-1}\,du,
+\]
+and the integral converges absolutely and locally uniformly for $\operatorname{Re}(s) > \tfrac12 + \varepsilon$. So $\zeta'/\zeta$ continues holomorphically to that half-plane apart from $s = 1$, and $\zeta$ has no zeros with $\beta > \tfrac12 + \varepsilon$. As $\varepsilon > 0$ is arbitrary, and the zeros are symmetric about $\operatorname{Re}(s) = \tfrac12$, every zero has $\beta = \tfrac12$.
+\end{proof}
+
+\medskip
+\noindent\textbf{Context (letting the holonomies move).} Rule 3 freezes every prime holonomy at angle $\theta_p = 0$. We now let each prime loop carry its own Wilson measure at coupling $\beta$ and ask how the clock depends on $\beta$.
+
+\medskip
+\noindent\textbf{Hypothesis (I) (independent single-loop Wilson measures).} The holonomies $U_p$ of distinct prime loops are independent, and each is distributed according to the single-loop Wilson measure $d\mu_\beta(U) \propto \exp(\beta\operatorname{Tr}U)\,dU$ on $SU(2)$, with $\beta \in [0,\infty)$ and $dU$ the Haar measure. Writing $\operatorname{Tr}U = 2\cos\theta$, put $w_m(\beta) := \mathbb{E}_\beta[\cos m\theta]$ and
+\[
+\bar G_\beta(x) := \sum_{p^m \le x} (\log p)\,\mathbb{E}_\beta\bigl[\chi_U(\gamma_p^{m})\bigr] = \sum_{p^m\le x}(\log p)\,w_m(\beta), \qquad c_\beta(x) := \frac{\bar G_\beta(x)}{x}.
+\]
+
+\begin{tcolorbox}[colback=boxbg,colframe=xisosisslate!60!black,boxrule=0.5pt,arc=2pt]
+\noindent\textbf{\color{xisosisnavy}Theorem 1.6 (Coupling universality of the arithmetic clock).} Assume Hypothesis (I).
+\begin{enumerate}[label=(\alph*),leftmargin=1.6em,itemsep=2pt]
+\item \emph{(Exact moments.)} For $\beta > 0$ and $m \ge 1$,
+\[
+w_m(\beta) = \frac{(m+1)\,I_{m+1}(2\beta) - (m-1)\,I_{m-1}(2\beta)}{2\,I_1(2\beta)},
+\]
+where $I_n$ are modified Bessel functions; and $w_m(0) = -\tfrac12$ if $m = 2$, $w_m(0) = 0$ otherwise.
+\item \emph{(Clock speed.)} $c_\beta(x) \to r(\beta) := w_1(\beta) = I_2(2\beta)/I_1(2\beta)$. The speed $r(\beta)$ increases strictly from $r(0) = 0$ to $r(\infty) = 1$.
+\item \emph{(Universal exponents.)} For every $\beta \ge 0$ and $x \ge 2$,
+\[
+c_\beta(x) - r(\beta) = -\,r(\beta)\lim_{T\to\infty}\sum_{|\gamma|<T}\frac{x^{\rho-1}}{\rho} + b(\beta)\,\frac{\theta(\sqrt x)}{x} + O\!\left(x^{-2/3}\log x\right),
+\]
+with $b(\beta) := w_2(\beta) - r(\beta)$ and $\theta(y) = \sum_{p\le y}\log p$. The correction-to-scaling exponents $\{\rho - 1\}$ are the same at every coupling; only the amplitudes $r(\beta)$ and $b(\beta)$ depend on $\beta$.
+\item \emph{(RH is coupling-independent.)} For every $\beta > 0$,
+\[
+|c_\beta(x) - r(\beta)| = O\!\left(x^{-1/2}\log^2 x\right) \iff \mathrm{RH}.
+\]
+\item \emph{(The two limits.)} As $\beta \to \infty$, $\mu_\beta$ concentrates at $U = 1$ and the clock of Theorem 1.3 (without vortices) is recovered, with speed $1$. At $\beta = 0$, $\mu_0$ is Haar measure, whose angle distribution is the Sato--Tate law $\tfrac{2}{\pi}\sin^2\theta\,d\theta$, and exactly
+\[
+c_0(x) = -\,\frac{\theta(\sqrt x)}{2x} \sim -\frac{1}{2\sqrt x}:
+\]
+the clock stops, and only a negative square-root bias from prime squares survives.
+\end{enumerate}
+\end{tcolorbox}
+\begin{proof}
+(a) Put $z = 2\beta$. The Haar measure induces the density $\tfrac{2}{\pi}\sin^2\theta$ on $\theta \in [0,\pi]$, so $w_m = N_m/Z$ with $N_m = \int_0^\pi \cos m\theta\, e^{z\cos\theta}\sin^2\theta\,d\theta$ and $Z = N_0$. Using $\sin^2\theta\cos m\theta = \tfrac12\cos m\theta - \tfrac14\cos(m+2)\theta - \tfrac14\cos(m-2)\theta$ and $\int_0^\pi e^{z\cos\theta}\cos k\theta\,d\theta = \pi I_k(z)$, we get $N_m = \tfrac{\pi}{4}\bigl[(I_m - I_{m+2}) + (I_m - I_{|m-2|})\bigr]$. The recurrence $I_{n-1} - I_{n+1} = (2n/z)I_n$ turns this into $N_m = \tfrac{\pi}{2z}\bigl[(m+1)I_{m+1} - (m-1)I_{m-1}\bigr]$, and in particular $Z = N_0 = \pi I_1(z)/z$; dividing gives the formula. At $\beta = 0$, $w_m(0) = \tfrac{2}{\pi}\int_0^\pi \cos m\theta\sin^2\theta\,d\theta$, which is $-\tfrac12$ for $m = 2$ and $0$ for $m \ne 0, 2$.
+
+(b) Group terms by $m$: $\bar G_\beta(x) = r\,\theta(x) + w_2\,\theta(x^{1/2}) + \sum_{m\ge3} w_m\,\theta(x^{1/m})$. Since $|w_m| \le 1$ and $\theta(y) \le 1.02\,y$, the last sum is $O(x^{1/3}\log x)$, and $\theta(x) \sim x$ by the prime number theorem, so $c_\beta(x) \to r(\beta)$. Moreover $r = \tfrac{d}{dz}\log Z(z)$ is the mean of $\cos\theta$ under the tilted measure, and $\tfrac{d}{dz}r$ is its variance, which is positive; hence $r$ increases strictly, with $r(0) = 0$ by (a), and $r \to 1$ because $\mu_\beta$ concentrates at $\theta = 0$.
+
+(c) By (b), $c_\beta - r = r\,(\theta(x) - x)/x + w_2\,\theta(\sqrt x)/x + O(x^{-2/3}\log x)$. Next, $\theta(x) = \psi(x) - \theta(\sqrt x) + O(x^{1/3}\log x)$, and by the explicit formula (as in Theorem 1.3) $\psi(x) - x = -\lim_{T}\sum_{|\gamma|<T} x^{\rho}/\rho + O(\log x)$. Substituting gives the expansion with $b = w_2 - r$.
+
+(d) If RH holds, von Koch gives $\theta(x) - x = O(\sqrt x\log^2 x)$, and the expansion in (b) gives $|c_\beta - r| = O(x^{-1/2}\log^2 x)$. Conversely, since $r(\beta) > 0$ for $\beta > 0$, the same expansion gives $\theta(x) - x = O(\sqrt x\log^2 x)$, hence $\psi(x) - x = O(\sqrt x\log^2 x)$, which is RH by von Koch.
+
+(e) For $\beta \to \infty$ the density $e^{2\beta\cos\theta}\sin^2\theta$ concentrates at $\theta = 0$, so $w_m(\beta) \to 1$ for every $m$ and $\bar G_\beta \to \psi$. At $\beta = 0$, (a) leaves only the $m = 2$ terms, so $\bar G_0(x) = -\tfrac12\sum_{p^2\le x}\log p = -\tfrac12\theta(\sqrt x)$, and $\theta(\sqrt x) \sim \sqrt x$.
+\end{proof}
+
+\noindent\textbf{Numerical check.} Direct summation over primes confirms the predicted clock speeds:
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}rcccc@{}}
+\toprule
+\textbf{\color{xisosisnavy}$\beta$} & \textbf{\color{xisosisnavy}$r(\beta)$} & \textbf{\color{xisosisnavy}$c_\beta(10^4)$} & \textbf{\color{xisosisnavy}$c_\beta(10^6)$} & \textbf{\color{xisosisnavy}$\sqrt{x}\,(c_\beta - r)$ at $x = 10^6$} \\
+\midrule
+$0$ & $0$ & $-0.00419$ & $-0.00048$ & $-0.478$ \\
+$0.5$ & $0.24019$ & $0.23360$ & $0.23939$ & $-0.807$ \\
+$1$ & $0.43313$ & $0.42540$ & $0.43215$ & $-0.979$ \\
+$2$ & $0.65805$ & $0.65040$ & $0.65702$ & $-1.029$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent At $\beta = 0$ the rescaled deviation $-0.478$ matches $-\theta(10^3)/(2\cdot 10^3) = -0.478$, as part (e) predicts.
+
+\medskip
+\noindent\emph{Remark 1.7 (What is new, and the bridge to shtukas).} The ingredients of Theorem 1.6 are known separately: Bessel-ratio Wilson-loop averages are standard in strong-coupling lattice gauge theory, Haar measure on $SU(2)$ induces the Sato--Tate law, and prime squares are the source of the bias in Sato--Tate prime sums studied by Sarnak and Mazur. To our knowledge their combination is new: the coupling $\beta$ interpolates continuously between the frozen holonomies of the $\zeta$-clock (speed $1$, the trivial or Eisenstein Satake parameter) and Sato--Tate statistics (speed $0$, the behaviour of cuspidal prime sums), while the correction-to-scaling exponents $\{\rho - 1\}$ and the RH criterion stay universal. In renormalization-group language, the exponents are universal and the amplitudes are not. The $\beta = 0$ end is where shtukas enter: over a function field, Drinfeld's theorem, proved through moduli spaces of rank-2 shtukas, puts the Satake parameters of a cuspidal representation in $SU(2)$, and Deligne--Katz equidistribution makes them Sato--Tate distributed in families as $q \to \infty$. A function-field Wilson ensemble whose $\beta = 0$ limit reproduces these shtuka holonomies, where the Riemann hypothesis is a theorem (Weil), is the subject of a planned sequel.
+
+\medskip
+\noindent\textbf{Context (the exact size of the vortex defect).} Lemma 3 of \PaperI\ bounds the gap between $\psi$ and the Wilson-loop count by $0.0770\log x + 0.0607$. The next result computes the gap exactly at the level of Dirichlet series and shows that the coefficient of $\log x$ cannot be improved. Write $P(s) = \sum_p p^{-s}$ for the prime zeta function, so that $P(4) = 0.0769931\ldots$ and $-P'(4) = \sum_p p^{-4}\log p = 0.0606076\ldots$.
+
+\begin{tcolorbox}[colback=boxbg,colframe=xisosisslate!60!black,boxrule=0.5pt,arc=2pt]
+\noindent\textbf{\color{xisosisnavy}Proposition 1.8 (Exact centre-vortex defect).} Assume Rules 1 and 3, so that the winding $m$ around the loop of $p$ carries weight $1$ if $m$ is even and $1 - 2p^{-4}$ if $m$ is odd.
+\begin{enumerate}[label=(\alph*),leftmargin=1.6em,itemsep=2pt]
+\item \emph{(Dirichlet series.)} For $\operatorname{Re}(s) > 1$,
+\[
+\int_{1^-}^{\infty} x^{-s}\,d\bar G_\infty(x) = -\frac{\zeta'(s)}{\zeta(s)} - M_{\mathrm{vort}}(s), \qquad M_{\mathrm{vort}}(s) = 2\sum_p \frac{\log p}{p^{4+s} - p^{4-s}}.
+\]
+The series $M_{\mathrm{vort}}$ converges absolutely and locally uniformly on $\operatorname{Re}(s) > 0$, so it is holomorphic there; its singularities lie on the line $\operatorname{Re}(s) = 0$, where $p^{2s} = 1$.
+\item \emph{(Exact logarithmic coefficient.)} For all $x \ge 2$,
+\[
+\psi(x) - \bar G_\infty(x) = P(4)\log x + R(x), \qquad |R(x)| \le 0.077 .
+\]
+Consequently $(\psi(x) - \bar G_\infty(x))/\log x \to P(4)$, and the coefficient $0.0770$ in Lemma 3 is optimal.
+\item \emph{(Spectral invariance.)} Centre-vortex piercing adds no poles in $0 < \operatorname{Re}(s) < 1$: the poles of the Wilson-loop Dirichlet series in the critical strip are exactly the zeros of $\zeta$, and the correction-to-scaling spectrum $\{\rho - 1\}$ of Theorem 1.3 is unchanged.
+\end{enumerate}
+\end{tcolorbox}
+\begin{proof}
+(a) By Rules 1 and 3, $\int x^{-s}\,d\bar G_\infty = \sum_p\sum_{m\ge1}(\log p)\,w_{p,m}\,p^{-ms}$, with $w_{p,m} = 1 - 2p^{-4}[m \text{ odd}]$. The unweighted part is $\sum_{p,m}(\log p)p^{-ms} = -\zeta'(s)/\zeta(s)$. The correction is $2\sum_p p^{-4}\log p\sum_{m\,\mathrm{odd}}p^{-ms} = 2\sum_p p^{-4}\log p \cdot p^{-s}/(1 - p^{-2s})$, and $p^{-4}p^{-s}/(1 - p^{-2s}) = 1/(p^{4+s} - p^{4-s})$. For $\operatorname{Re}(s) = \sigma > 0$ we have $|p^{4+s} - p^{4-s}| \ge p^{4+\sigma} - p^{4-\sigma} \ge p^{4}(p^{\sigma} - p^{-\sigma})$, which is bounded below by a positive multiple of $p^{4+\sigma}$ on compact subsets, so the series converges absolutely and locally uniformly. The denominator vanishes exactly when $p^{2s} = 1$, that is on $\operatorname{Re}(s) = 0$. Since these points accumulate along that line as $p$ grows, $M_{\mathrm{vort}}$ does not continue past it; for (c) only holomorphy on $\operatorname{Re}(s) > 0$ is needed.
+
+(b) From the weights, $\psi(x) - \bar G_\infty(x) = \sum_{p \le x} 2p^{-4}(\log p)\,N_p(x)$, where $N_p(x)$ is the number of odd $m \ge 1$ with $p^m \le x$. With $L_p = \log x/\log p$ we have $\tfrac12(L_p - 1) \le N_p(x) \le \tfrac12(L_p + 1)$ for $p \le x$. The upper estimate gives $\psi - \bar G_\infty \le \sum_{p\le x} p^{-4}(\log x + \log p) \le P(4)\log x + |P'(4)|$. The lower estimate gives $\psi - \bar G_\infty \ge P(4)\log x - |P'(4)| - \log x\sum_{p > x}p^{-4}$, and $\log x\sum_{p>x}p^{-4} \le \log 3\,(P(4) - 2^{-4}) < 0.016$ for $x \ge 2$, the worst case being $x \to 3^-$. Hence $|R(x)| \le 0.0607 + 0.016 < 0.077$, and dividing by $\log x$ gives the limit. Since the ratio tends to $P(4) = 0.07699\ldots$, no bound of the form $c\log x + O(1)$ with $c < P(4)$ can hold, which is the optimality of $0.0770$.
+
+(c) By (a), the Wilson-loop Dirichlet series differs from $-\zeta'/\zeta$ by $M_{\mathrm{vort}}$, which is holomorphic on $\operatorname{Re}(s) > 0$. So the two have the same poles in $0 < \operatorname{Re}(s) < 1$, namely the zeros of $\zeta$, and Theorem 1.3 is unaffected.
+\end{proof}
+
+\noindent\textbf{Numerical check.} Direct summation gives $(\psi - \bar G_\infty)/\log x = 0.07655$ at $x = 10^3$, $0.07659$ at $x = 10^6$ and $0.07770$ at $x = 10^{12}$, against $P(4) = 0.07699$; over a sample of $x$ from $2$ to $10^{12}$ the largest $|R(x)|$ found is $0.0548$, inside the proved bound $0.077$.
+
+\medskip
+\noindent\emph{Remark 1.9 (Status and terminology).} Part (a) is a routine Dirichlet-series computation and part (c) restates, in sharper form, what Theorem 1.3 already uses; the genuinely new statement is the optimality in part (b), which identifies the constants of Lemma 3 as $P(4)$ and $|P'(4)|$ and shows the first is best possible. Two cautions for readers of earlier drafts. First, the vortex defect is \emph{not} bounded: it grows like $P(4)\log x$, so a remainder $O(x^{-1})$ without the logarithm in Theorem 1.3 is not available. Second, the draft language of ``shtuka leg modifications'' and ``degree-4 Hecke modifications'' has been removed: over $\mathbb{Q}$ there are no shtukas, and $M_{\mathrm{vort}}$ is an explicit prime sum, not a Hecke operator. The analogy with leg modifications that change local factors without moving the zeros in the critical strip is suggestive and belongs to the function-field sequel (Remark 1.7).
+
+
+
+
+
+\phantomsection\label{toc:3}\pdfbookmark[1]{1.3 Summary and Caveat}{bm:3}
+\subsection*{\color{xisosisnavy}3. Summary of the Combined Result \& Methodological Caveat}
+
+\begin{caveatbox}
+\textbf{\color{caveatborder}Methodological Caveat (Prime-Counting Cutoff vs.\ RG Blocking Scale):} In \emph{From Quantum Mechanics to Prime Counting: $SU(2)$ Wilson Loops and the Riemann Hypothesis}, $x$ is an arithmetic prime-counting cutoff truncating closed cycles at $p_k^m \le x$, whereas in \href{https://www.iqclock.eu/publications.html}{\emph{The Physical Clock under Spatial Blocking in $SU(N)$ Lattice Yang--Mills}}, $a_k = 2^k a_0$ is a real-space lattice blocking scale. Consequently, the identification of $\{\rho - 1\}$ as a correction-to-scaling spectrum is \textbf{mathematically exact} for the Wilson-loop clock $c_{\mathrm{arith}}(x)$ as a function of the cutoff $x$, and becomes a renormalization-group flow in the strict real-space sense only insofar as the prime bouquet $\Lambda_N$ is realized as a literal spatial-blocking trajectory.
+\end{caveatbox}
+
+As \emph{From Quantum Mechanics to Prime Counting: $SU(2)$ Wilson Loops and the Riemann Hypothesis} emphasizes in Section 5.6 (Theorem 6) and Section 7.6, joining the two papers does not produce an independent physical proof of RH from blocking alone---because multi-prime commutator modes carry zero $\zeta$-function spectral data ($A = 0$ on single-prime cycles), while controlling the single-prime sum over infinitely many primes ($N \to \infty$) requires the analytic pole confinement of $\zeta(s)$. Instead, it establishes a two-way formal bridge:
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+    \item \textbf{RH $\Rightarrow$ Optimal Square-Root Scaling (\emph{From Quantum Mechanics to Prime Counting: $SU(2)$ Wilson Loops and the Riemann Hypothesis} $\to$ \href{https://www.iqclock.eu/publications.html}{\emph{The Physical Clock under Spatial Blocking in $SU(N)$ Lattice Yang--Mills}}):} Assuming RH via \emph{From Quantum Mechanics to Prime Counting: $SU(2)$ Wilson Loops and the Riemann Hypothesis}'s Theorem 6 (\texttt{wilson\_prime\_count\_of\_rh}), $c_{\mathrm{arith}}(x)$ converges to $1$ with optimal square-root accuracy $|c_{\mathrm{arith}}(x) - 1| = O(x^{-1/2}\log^2 x)$, free of any slow scaling corrections $\operatorname{Re}(\rho - 1) > -1/2$.
+    \item \textbf{Optimal Square-Root Scaling $\Rightarrow$ RH (\href{https://www.iqclock.eu/publications.html}{\emph{The Physical Clock under Spatial Blocking in $SU(N)$ Lattice Yang--Mills}} $\to$ \emph{From Quantum Mechanics to Prime Counting: $SU(2)$ Wilson Loops and the Riemann Hypothesis}):} Conversely, if a nonperturbative spatial-blocking scheme in $SU(2)$ Yang--Mills independently proves $|c_{\mathrm{arith}}(x) - 1| = O(x^{-1/2}\log^2 x)$ without assuming RH, Theorem 5A (\texttt{frontier\_equivalence\_iff\_rh}) immediately implies the Riemann Hypothesis.
+\end{enumerate}
+
+\newpage
+
+\phantomsection\label{toc:4}\pdfbookmark[0]{Part II: Four Emergent Results}{bm:4}
+\section*{\color{xisosisnavy}Part II: Four Emergent Theoretical \& Formal-Verification Results}
+
+Joining \emph{From Quantum Mechanics to Prime Counting: $SU(2)$ Wilson Loops and the Riemann Hypothesis} and \href{https://www.iqclock.eu/publications.html}{\emph{The Physical Clock under Spatial Blocking in $SU(N)$ Lattice Yang--Mills}} yields four concrete theoretical and formal-verification results that neither paper establishes on its own. Because \emph{From Quantum Mechanics to Prime Counting: $SU(2)$ Wilson Loops and the Riemann Hypothesis} leaves the dynamical decoupling of multi-prime walks as an open hypothesis (Rule 1) while \href{https://www.iqclock.eu/publications.html}{\emph{The Physical Clock under Spatial Blocking in $SU(N)$ Lattice Yang--Mills}} leaves the nonperturbative uniform control of centre-neutral excitations open (Section 4 \& Section 10), combining their machinery fills structural gaps in both frameworks.
+
+\phantomsection\label{toc:5}\pdfbookmark[1]{2.1 RG Mechanism for Rule 1}{bm:5}
+\subsection*{\color{xisosisnavy}1. A Proposed RG Mechanism for Prime-Power Spectral Isolation (\emph{From Quantum Mechanics to Prime Counting: $SU(2)$ Wilson Loops and the Riemann Hypothesis}'s Open Problem)}
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+    \item \textbf{The Gap in \emph{From Quantum Mechanics to Prime Counting: $SU(2)$ Wilson Loops and the Riemann Hypothesis}:} In Section 5.1, \emph{From Quantum Mechanics to Prime Counting: $SU(2)$ Wilson Loops and the Riemann Hypothesis} postulates \textbf{Rule 1 (Prime-power spectral isolation)}---that composite walks $y_{k_1}^{m_1}\cdots y_{k_r}^{m_r}$ vanish in expectation at the base vertex $v_0$---noting that a derivation from the Wilson measure is part of the open problem.
+    \item \textbf{The Proposed Mechanism:} Applying \href{https://www.iqclock.eu/publications.html}{\emph{The Physical Clock under Spatial Blocking in $SU(N)$ Lattice Yang--Mills}}'s spatial blocking and gap-transfer machinery (\texttt{transfer\_bound}, Section 8) to \emph{From Quantum Mechanics to Prime Counting: $SU(2)$ Wilson Loops and the Riemann Hypothesis}'s multi-prime building $\Lambda_N$ provides an RG mechanism for Rule 1: coarse-graining across commutator plaquettes of area $A(m,n) = (m\log p_j)(n\log p_k)$ with string tension $\sigma(\beta_c) \ge 1/(2\log 3)$ (and uniformly in $N$ at $\sigma(\beta) \ge 1/(2\log 2)$) suppresses multi-prime modes exponentially along the blocking trajectory ($v_0 \ge z_L m_{\mathrm{IR}} b_{\mathrm{int}} \exp[-S/(1-r)]$), leaving decoupled pure prime-power cycles in the infrared limit. \emph{Status:} proposed, not proved. Uniformity in $N$ needs a polymer expansion in which each junction crossing costs more area than it adds in walk entropy, and the area law is proved only at strong coupling.
+\end{itemize}
+
+\phantomsection\label{toc:6}\pdfbookmark[1]{2.2 Arithmetic Trajectory}{bm:6}
+\subsection*{\color{xisosisnavy}2. An Exact Arithmetic Trajectory with Unconditional Zero Drift \& Optimal Scaling Control}
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+    \item \textbf{The Gap in \href{https://www.iqclock.eu/publications.html}{\emph{The Physical Clock under Spatial Blocking in $SU(N)$ Lattice Yang--Mills}}:} \href{https://www.iqclock.eu/publications.html}{\emph{The Physical Clock under Spatial Blocking in $SU(N)$ Lattice Yang--Mills}} proves clean endpoint telescoping $c(x_0)/c(x_J) \to 1/c(x_t)$ (Theorem 3.1) conditional on nonperturbative regularity (\texttt{ClockRegularityHyp}, \texttt{DispersionHyp}).
+    \item \textbf{The New Result:} Defining the running coupling along a prime-indexed trajectory $x_k = (\log p_k)^{-1}$ and using $c_{\mathrm{arith}}(x) = G_\infty(x)/x$ produces an $SU(2)$ observable whose zero-drift limit $c_{\mathrm{arith}}(x) \to 1$ holds unconditionally via PNT, and whose subleading correction-to-scaling spectrum $\{\rho - 1\}$ satisfies $|c_{\mathrm{arith}}(x) - 1| = O(x^{-1/2}\log^2 x)$ under Theorem 6. This is a large-$x$ statement about the prime-counting cutoff; it is not an instance of \texttt{ClockRegularityHyp} or \texttt{hasRemainder}, which bound the clock as the coupling $g^2 \to 0$.
+\end{itemize}
+
+\phantomsection\label{toc:7}\pdfbookmark[1]{2.3 Finite-Volume Bounds}{bm:7}
+\subsection*{\color{xisosisnavy}3. Finite-Volume Deficit Bounds for $SU(2)$ Lattice Observables}
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+    \item \textbf{The Bridge:} Both papers face finite-size obstructions: \emph{From Quantum Mechanics to Prime Counting: $SU(2)$ Wilson Loops and the Riemann Hypothesis} (\texttt{finite\_volume\_deficit}) yields $|G_N(x) - x| \ge x - N\log x$ for prime cutoff $N$, while \href{https://www.iqclock.eu/publications.html}{\emph{The Physical Clock under Spatial Blocking in $SU(N)$ Lattice Yang--Mills}} (\texttt{finiteVolumeBound}) yields $|c_L(x) - c(x)| \le (U + V x^2)L^{-2}$ on a periodic $L^3$ box.
+    \item \textbf{The New Result:} Combining both bounds establishes the joint finite-volume scaling law and exact minimum thresholds $L(x)$ and $N(x)$ ensuring lattice artifacts remain subdominant to the Riemann square-root envelope $O(x^{1/2}\log^2 x)$, formalized, as convergence to $0$, in \texttt{EmergentWilson.FiniteVolume} (Appendix A.5).
+\end{itemize}
+
+\phantomsection\label{toc:8}\pdfbookmark[1]{2.4 Lean 4 Pipeline}{bm:8}
+\subsection*{\color{xisosisnavy}4. A Unified Lean 4 Verification Pipeline (\texttt{W2.Common} $\to$ \texttt{EmergentWilson})}
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+    \item \textbf{The New Result:} Unifying \texttt{W2.Common}/\texttt{W2.W2aR} and \texttt{EmergentWilson} in Lean v4.36.0 gives an end-to-end formal pipeline (compilation against Mathlib pending) from microscopic lattice bounds (\texttt{step\_error\_schemeA}, \texttt{transfer\_bound}) through spectral pole confinement (\texttt{peierlsContourBound}) to macroscopic clock scaling (\texttt{rg\_arithmetic\_clock\_stability\_iff\_rh\_of\_vortex\_bound}).
+\end{itemize}
+
+\newpage
+
+\phantomsection\label{toc:9}\pdfbookmark[0]{Part III: Comparison and Roadmap}{bm:9}
+\section*{\color{xisosisnavy}Part III: Summary Comparison Matrix \& Program Roadmap}
+
+\subsection*{\color{xisosisnavy}1. Synthesis Comparison Matrix}
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.35}
+\begin{tabularx}{\textwidth}{@{}p{3.1cm}XXX@{}}
+\toprule
+\textbf{\color{xisosisnavy}Dimension} & \textbf{\color{xisosisnavy}\emph{From Quantum Mechanics to Prime Counting: $SU(2)$ Wilson Loops and the Riemann Hypothesis} Alone} & \textbf{\color{xisosisnavy}\href{https://www.iqclock.eu/publications.html}{\emph{The Physical Clock under Spatial Blocking in $SU(N)$ Lattice Yang--Mills}} Alone} & \textbf{\color{xisosisnavy}Combined Synthesis (V6)} \\
+\midrule
+\textbf{Open Analytic Gap} & Rule 1 (why composite multi-prime walks decouple) is assumed. & Nonperturbative control of interacting centre-neutral excitations is open. & Proposed: \href{https://www.iqclock.eu/publications.html}{\emph{The Physical Clock under Spatial Blocking in $SU(N)$ Lattice Yang--Mills}}'s \texttt{transfer\_bound} damps multi-prime modes (uniformity in $N$ open); the RH-backed bound is a large-$x$ analogue of \texttt{ClockRegularityHyp}, not an instance. \\
+\textbf{Role of Peierls Bounds} & Expels ghost poles from $1/2 < \operatorname{Re}(s) < 1$. & Controls form defects $D_k(F)$ across blocking steps. & Unifies ghost-pole expulsion and RG gap preservation as the same area-law mechanism. \\
+\textbf{Drift vs.\ Scaling Theorem} & $|G_\infty(x) - x| = O(x^{1/2}\log^2 x) \Leftrightarrow \mathrm{RH}$. & $\prod F_{x_k, x_{k+1}}(1) \to 1/c(x_t)$ with drift $\kappa = 0$. & Zero drift ($c_{\mathrm{arith}}(x) \to 1$) holds unconditionally (PNT); \textbf{$\operatorname{Re}(\rho - 1) = -1/2$ scaling spectrum $\Leftrightarrow$ RH}. \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\vspace{10pt}
+
+\subsection*{\color{xisosisnavy}2. Program Status \& Verification Roadmap}
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.3}
+\begin{tabularx}{\textwidth}{@{}p{4.5cm}Xp{3.8cm}@{}}
+\toprule
+\textbf{\color{xisosisnavy}Item} & \textbf{\color{xisosisnavy}Mathematical / Verification Content} & \textbf{\color{xisosisnavy}Status} \\
+\midrule
+\textbf{1. Correction-to-scaling spectrum} & $\{\rho - 1\}$ derived via von Mangoldt explicit formula + Lemma 3 & \textbf{Exact, unconditional} \\
+\textbf{2. Frontier equivalence} & $\mathrm{RH} \Leftrightarrow \text{all non-trivial exponents have } \operatorname{Re}(\rho - 1) = -1/2$ & \textbf{Exact (von Koch / Thm 5A)} \\
+\textbf{3. Log-periodic oscillations} & Numerical verification of $c_{\mathrm{arith}}(x) - 1$ at frequencies $\gamma_1, \gamma_2, \gamma_3, \dots$ & \textbf{Next} \\
+\textbf{4. Bouquet as RG trajectory} & Realizing the prime bouquet $\Lambda_N$ as a literal real-space blocking trajectory & \textbf{Open} \\
+\textbf{Coupling universality} & Clock speed $I_2(2\beta)/I_1(2\beta)$; universal exponents and RH criterion; Sato--Tate limit (Theorem 1.6) & \textbf{Proved; checked numerically} \\
+\textbf{Exact vortex defect} & $\psi - \bar G_\infty = P(4)\log x + O(1)$; Lemma 3 constant optimal (Proposition 1.8) & \textbf{Proved; checked numerically} \\
+\textbf{Function-field model (sequel)} & Wilson ensemble over $\mathbb{F}_q(X)$ with shtuka-sourced holonomies (Remark 1.7) & \textbf{Planned} \\
+\textbf{5. Unified synthesis paper} & White paper V6 + Lean 4 formal bridge (\texttt{EmergentWilson.Bridge}) & \textbf{Written; Lean compilation pending} \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\end{document}

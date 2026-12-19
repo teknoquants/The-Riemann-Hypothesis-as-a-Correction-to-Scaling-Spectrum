@@ -1,0 +1,138 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2.2cm,top=2.4cm,bottom=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\usepackage{fancyhdr}
+\usepackage{enumitem}
+\usepackage{hyperref}
+
+\definecolor{xisosisnavy}{HTML}{1B365D}
+\definecolor{xisosisgold}{HTML}{8A6D3B}
+\definecolor{xisosisslate}{HTML}{4A5568}
+\definecolor{boxbg}{HTML}{F7FAFC}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=xisosisnavy,
+    urlcolor=xisosisnavy,
+    citecolor=xisosisnavy
+}
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+\fancyhead[R]{\scriptsize\sffamily\color{xisosisslate} XISOSIS $\cdot$ MATHEMATICAL PHYSICS \& FORMAL VERIFICATION}
+\fancyfoot[C]{\scriptsize\sffamily\color{xisosisslate} From Spatial Blocking to Prime Counting $\cdot$ Cooperman \& Petrunina V.V. Synthesis (2026) --- Appendix B}
+
+\newtcolorbox{eqbox}{
+    colback=boxbg,
+    colframe=xisosisslate!30,
+    boxrule=0.5pt,
+    arc=2pt,
+    left=8pt,
+    right=8pt,
+    top=6pt,
+    bottom=6pt
+}
+
+\begin{document}
+
+\phantomsection\label{toc:12}\pdfbookmark[0]{Appendix B: Open Hypotheses}{bm:12}
+\section*{\color{xisosisnavy}Appendix B: Impact of Discharging Open Constructive Yang--Mills and RG Hypotheses}
+
+This appendix analyzes how resolving the three remaining open problems in constructive $SU(2)$ lattice Yang--Mills theory and spatial renormalization group (RG) blocking would change the synthesis. Items 1 and 2 would be major results in constructive Yang--Mills theory (Item 2 is essentially the Yang--Mills mass-gap problem). None of the three items would, by itself, prove the Riemann Hypothesis: the equivalence of Section 1.3 is unchanged by them.
+
+\subsection*{\color{xisosisnavy}1. Nonperturbative Control of Centre-Neutral Excitations (\texttt{ClockRegularityHyp})}
+
+\paragraph{\color{xisosisgold}Current Mathematical Dependency}
+In \href{https://www.iqclock.eu/publications.html}{\emph{The Physical Clock under Spatial Blocking in $SU(N)$ Lattice Yang--Mills}} (\texttt{W2.Common}), clean telescoping of the physical clock ratio along a sequence of dyadic blocking steps $a_k \to a_{k+1} = 2a_k$ with running squared couplings $x_k = g_k^2$ requires the predicate \texttt{hasRemainder}:
+\begin{eqbox}
+\[
+    \exists M \ge 0, \quad \forall x \in (0, x_s], \quad \big|u(x) - (1 + c_1 x)\big| \le M x^2
+\]
+\end{eqbox}
+where $u(x) = 1/c(x)$ is the reciprocal calibrated clock and $c_1$ is the universal one-loop coefficient. This bound has not been proved for any interacting $SU(2)$ observable. Theorem 6 does \emph{not} supply it: Theorem 6 bounds the arithmetic clock, $|c_{\mathrm{arith}}(x) - 1| = O(x^{-1/2}\log^2 x)$, as the prime-counting cutoff $x \to \infty$, whereas \texttt{hasRemainder} bounds a clock as the coupling $x = g^2 \to 0$. The two statements concern different quantities in different limits.
+
+\paragraph{\color{xisosisgold}Impact of Completing It}
+Proving \texttt{ClockRegularityHyp} directly for the local centre-neutral glueball clock $c(x)$ on a standard dyadic lattice ($a_{k+1} = 2a_k$) requires bounding the nonperturbative remainder $R_2(x) := u(x) - (1 + c_1 x)$ uniformly across the weak-to-intermediate coupling window $(0, x_s]$ via a constructive polymer/cluster expansion:
+
+\begin{itemize}[leftmargin=1.5em,itemsep=3pt]
+    \item \textbf{Eliminates Error Accumulation Across Blocking Steps:} Substituting $|u(x) - (1 + c_1 x)| \le M x^2$ into \href{https://www.iqclock.eu/publications.html}{\emph{The Physical Clock under Spatial Blocking in $SU(N)$ Lattice Yang--Mills}}'s \texttt{step\_error\_schemeA} forces the per-step matching defect to satisfy:
+    \begin{eqbox}
+    \[
+        \left|\frac{\mathrm{physicalRatio}_c(x_k, x_{k+1}, u(x_k))}{u(x_{k+1})} - 1\right| \le C_{\mathrm{block}} \cdot x_s \cdot x_k^2
+    \]
+    \end{eqbox}
+    \item \textbf{Self-Contained Continuum Limit:} Because $\sum_{k=0}^{J-1} x_k^2 < \infty$ along an asymptotically free trajectory $x_k \sim (2 b_0 k \log 2)^{-1}$, the telescoping product $\prod_{k=0}^{J-1} F_{x_k, x_{k+1}}(1)$ converges to $1/c(x_t)$ with zero anomalous scaling ($\kappa = 0$) \textbf{entirely within constructive quantum field theory}. \href{https://www.iqclock.eu/publications.html}{\emph{The Physical Clock under Spatial Blocking in $SU(N)$ Lattice Yang--Mills}}'s glueball clock never used number-theoretic input, so this item strengthens \href{https://www.iqclock.eu/publications.html}{\emph{The Physical Clock under Spatial Blocking in $SU(N)$ Lattice Yang--Mills}} and leaves the RH equivalence unchanged. Because the window $(0, x_s]$ is weak coupling, where cluster expansions do not converge, this is a hard open problem.
+\end{itemize}
+
+\subsection*{\color{xisosisnavy}2. Discharging \texttt{DispersionHyp} \& \texttt{RunningBoundHyp} (Constructive Mass Gap)}
+
+\paragraph{\color{xisosisgold}Current Mathematical Dependency}
+In Section A.1 (\texttt{W2.W2aR.Threshold}), the nonperturbative gap-transfer theorem (\texttt{transfer\_bound}) preserves a strictly positive spectral gap $v_0 > 0$ from the infrared scale $J$ back to the ultraviolet scale $0$:
+\begin{eqbox}
+\[
+    v_0 \ge z_L \, m_{\mathrm{IR}} \, \mathrm{bridge} \cdot \exp\!\left(-\frac{S}{1 - r}\right)
+\]
+\end{eqbox}
+However, this inequality is conditional on \texttt{RunningBoundHyp} and \texttt{DispersionHyp}, which assume that the per-step defect loss $\eta_k \in [0, r]$ ($r < 1$) obeys the small-field/large-field decomposition:
+\begin{eqbox}
+\[
+    \eta_k \le C_4 x_k^2 + C_L \exp\!\left(-\frac{c}{x_k^{\delta/2}}\right) + C_a (\mathrm{spacing}_k \cdot v_{k+1})^2
+\]
+\end{eqbox}
+
+\paragraph{\color{xisosisgold}Impact of Completing It}
+Discharging \texttt{DispersionHyp} and \texttt{RunningBoundHyp} requires proving a constructive lower bound on the 4D $SU(2)$ lattice string tension $\sigma(\beta) > 0$ and mass gap $m(\beta) > 0$ across all couplings $\beta \in (0, \infty)$ without phase transitions:
+
+\begin{itemize}[leftmargin=1.5em,itemsep=3pt]
+    \item \textbf{Uniform Summability of Defects:} A uniform lower bound on the large-field suppression constant $c > 0$ (derived from Peierls contour bounds on $\mathbb{Z}_2$ center vortices and non-Abelian flux tubes) guarantees that the total defect loss $S = \sum_{k=0}^{J-1} \eta_k$ is bounded by a finite constant $S_\infty < \infty$ independent of the number of blocking steps $J \to \infty$.
+    \item \textbf{Constructive Infrared Mass Gap:} Once $S \le S_\infty < \infty$ holds unconditionally, \texttt{transfer\_bound} becomes an unconditional proof that the 4D $SU(2)$ Yang--Mills transfer matrix retains a strictly positive mass gap in the continuum limit ($a_0 \to 0$, $J \to \infty$). This is essentially the Yang--Mills mass-gap Millennium Problem. It would support the multi-prime damping of Proposition 1.1, but not the single-prime sum that carries the zeros of $\zeta(s)$.
+\end{itemize}
+
+\subsection*{\color{xisosisnavy}3. Realizing the Prime Bouquet as a Literal RG Trajectory (Roadmap Item 4)}
+
+\paragraph{\color{xisosisgold}Current Mathematical Dependency}
+In Section 1.3, the synthesis establishes a conditional biconditional equivalence via Theorem 5A (\texttt{frontier\_equivalence\_iff\_rh}):
+\begin{eqbox}
+\[
+    \big|c_{\mathrm{arith}}(x) - 1\big| = O\big(x^{-1/2}\log^2 x\big) \iff \big|\psi(x) - x\big| = O\big(x^{1/2}\log^2 x\big) \iff \mathrm{RH}
+\]
+\end{eqbox}
+As noted in the Methodological Caveat, $x$ is currently an arithmetic prime-counting cutoff ($p_k^m \le x$) rather than a real-space lattice blocking scale $a_k = 2^k a_0$. Consequently, the constructive stability bounds of \href{https://www.iqclock.eu/publications.html}{\emph{The Physical Clock under Spatial Blocking in $SU(N)$ Lattice Yang--Mills}} do not automatically apply to $c_{\mathrm{arith}}(x)$.
+
+\paragraph{\color{xisosisgold}Impact of Completing It}
+Realizing the prime-indexed 2-complex $\Lambda_N = \prod_{k=1}^N T_{p_k}$ as a literal spatial-blocking trajectory requires constructing an explicit sequence of anisotropic RG blocking maps $\mathcal{R}_k$ with scale factors $a_{k+1}/a_k = p_k$ (or embedding the prime length spectrum $\ell(Y_k) = \log p_k$ into a hierarchical Dyson/tree lattice) such that $c_{\mathrm{arith}}(x)$ equals the blocked Wilson-loop clock at scale $a_k \sim x^{-1}$:
+
+\begin{itemize}[leftmargin=1.5em,itemsep=3pt]
+    \item \textbf{What it would give:} a genuine RG interpretation of $c_{\mathrm{arith}}(x)$, so that the exact correction-to-scaling spectrum $\{\rho - 1\}$ of Section 1.2 becomes a correction-to-scaling spectrum of a blocked Yang--Mills observable in the strict real-space sense.
+    \item \textbf{What it would not give: a proof of RH.} Constructive RG bounds control errors as powers of the coupling. On the trajectory $x_k = (\log p_k)^{-1}$ the best that Item 1 supplies is an error of order $x_k^2 = 1/\log^2 p_k$, roughly prime-number-theorem strength, whereas RH requires the exponentially sharper rate $x^{-1/2}\log^2 x$. Asserting that the blocked clock must satisfy the square-root bound would assume what is to be proved, since by Theorem 5A that bound is equivalent to RH.
+    \item \textbf{Consistency:} the blocking factors $a_{k+1}/a_k = p_k$ make the lattice spacing grow like a product of primes, which is not the dyadic blocking $a_{k+1} = 2a_k$ covered by \href{https://www.iqclock.eu/publications.html}{\emph{The Physical Clock under Spatial Blocking in $SU(N)$ Lattice Yang--Mills}}'s theorems; new transfer estimates would be needed.
+\end{itemize}
+
+\subsection*{\color{xisosisnavy}4. Summary of Logical Architecture Shift}
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.3}
+\begin{tabularx}{\textwidth}{@{}p{4.3cm}XX@{}}
+\toprule
+\textbf{\color{xisosisnavy}Theorem / Predicate} & \textbf{\color{xisosisnavy}Status in Current Paper (V6)} & \textbf{\color{xisosisnavy}Status After Completing Items 1--3} \\
+\midrule
+\textbf{\texttt{ClockRegularityHyp} / \texttt{DispersionHyp}} & Assumed hypotheses in \texttt{W2.Common} / \texttt{W2.W2aR} & \textbf{Discharged} (would require weak-coupling control; open) \\
+\textbf{\texttt{transfer\_bound} (Mass Gap Preservation)} & Conditional on \texttt{RunningBoundHyp} & \textbf{Unconditional} 4D $SU(2)$ Yang--Mills infrared mass gap \\
+\textbf{Cutoff $x$ vs.\ Blocking Scale $a_k$} & Separated (Methodological Caveat, Section 1.3) & \textbf{Identified} via a prime-blocking trajectory $\mathcal{R}_k$ (open; non-dyadic) \\
+\textbf{Main Result (\texttt{Bridge.lean})} & Biconditional equivalence ($\text{Scaling} \Leftrightarrow \text{RH}$) & \textbf{Unchanged:} $\text{Scaling} \Leftrightarrow \text{RH}$. Constructive YM $\implies$ clock telescoping and mass gap, not RH \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\end{document}
